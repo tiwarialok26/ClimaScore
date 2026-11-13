@@ -7,7 +7,8 @@ from datetime import datetime
 from typing import Optional, Dict, Any
 from ..models.schemas import (
     ClimateAnalysisResponse, LocationResult, RiskLevel, DataStatus,
-    EngineMode, TrendData, ConfidenceBreakdown, DataSourceInfo
+    EngineMode, TrendData, ConfidenceBreakdown, DataSourceInfo,
+    MLPredictionResult, MLModelPrediction
 )
 from ..data.seed_data import DEMO_CLIMATE_DATA, DEMO_LOCATIONS, DEMO_DATA_SOURCES
 from .risk_engine import (
@@ -39,6 +40,47 @@ class ClimateAnalysisService:
         self.demo_mode = demo_mode
         self.ml_mode = ml_mode
         self._cache: Dict[str, ClimateAnalysisResponse] = {}
+        self._ml_engine = None
+        self._init_ml_engine()
+
+    def _init_ml_engine(self):
+        """Initialize ML engine (graceful — never crashes if models aren't available)."""
+        try:
+            from ..ml.ml_engine import get_ml_engine
+            self._ml_engine = get_ml_engine()
+            if self._ml_engine.is_loaded:
+                import logging
+                logging.getLogger(__name__).info("🧠 ML Engine loaded with trained models")
+        except Exception as e:
+            import logging
+            logging.getLogger(__name__).warning(f"⚠️ ML Engine not available: {e}")
+            self._ml_engine = None
+
+    def _get_ml_predictions(self, features: Dict[str, Any]) -> Optional[MLPredictionResult]:
+        """Run ML predictions if engine is available. Never crashes."""
+        if self._ml_engine is None or not self._ml_engine.is_loaded:
+            return None
+        try:
+            raw_result = self._ml_engine.predict(features)
+            models = {}
+            for key, val in raw_result.get("models", {}).items():
+                models[key] = MLModelPrediction(**val)
+            return MLPredictionResult(
+                ml_available=raw_result.get("ml_available", False),
+                ensemble_score=raw_result.get("ensemble_score"),
+                ensemble_risk_category=raw_result.get("ensemble_risk_category"),
+                models=models,
+            )
+        except Exception as e:
+            import logging
+            logging.getLogger(__name__).warning(f"ML prediction error: {e}")
+            return None
+
+    def get_ml_status(self) -> Dict:
+        """Get ML engine status for the API."""
+        if self._ml_engine is None:
+            return {"ml_engine_loaded": False, "models": {}, "training_info": None}
+        return self._ml_engine.get_status()
 
     async def analyze(
         self,
@@ -109,7 +151,14 @@ class ClimateAnalysisService:
 
         # Build response
         analysis_id = str(uuid.uuid4())[:12]
-        engine = EngineMode.WEIGHTED if self.ml_mode == "weighted" else EngineMode.XGBOOST
+        engine = EngineMode.WEIGHTED if self.ml_mode == "weighted" else EngineMode.ML_ENSEMBLE
+
+        # Run ML predictions (additive — does not affect weighted scores)
+        ml_features = {
+            k: v for k, v in features.items()
+            if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
+        }
+        ml_predictions = self._get_ml_predictions(ml_features)
 
         response = ClimateAnalysisResponse(
             id=analysis_id,
@@ -132,6 +181,7 @@ class ClimateAnalysisService:
                 k: v for k, v in features.items()
                 if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
             },
+            ml_predictions=ml_predictions,
             analyzed_at=datetime.now().isoformat(),
             disclaimer=DISCLAIMER,
             disclaimer_hi=DISCLAIMER_HI

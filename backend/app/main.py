@@ -191,12 +191,131 @@ async def upload_dataset():
 @app.get("/datasets/status")
 async def dataset_status():
     """Get dataset status."""
+    ml_status = climate_service.get_ml_status()
+    models_loaded = [k for k, v in ml_status.get("models", {}).items() if v.get("loaded")]
     return {
         "mode": "demo" if DEMO_MODE else "live",
         "seed_locations": 8,
         "data_status": "Demo dataset for hackathon prototype.",
-        "ml_model": "Not trained — using weighted MVP engine" if ML_MODE == "weighted" else "XGBoost model loaded"
+        "ml_engine_loaded": ml_status.get("ml_engine_loaded", False),
+        "trained_models": models_loaded if models_loaded else ["None"],
+        "ml_model": f"ML Ensemble active ({', '.join(models_loaded)})" if models_loaded else "Using weighted MVP engine"
     }
+
+
+# --- ML Engine Endpoints ---
+@app.get("/ml/status")
+async def ml_status():
+    """Get ML models status, metrics and training information."""
+    return climate_service.get_ml_status()
+
+
+@app.post("/ml/predict")
+async def ml_predict(features: dict):
+    """Directly test ML ensemble prediction with custom features."""
+    if climate_service._ml_engine is None:
+        raise HTTPException(status_code=503, detail="ML engine not initialized")
+    return climate_service._ml_engine.predict(features)
+
+
+# --- Advanced ML Research Analytics Endpoints ---
+@app.get("/api/ml/research-analytics")
+@app.get("/ml/research-analytics")
+async def get_research_analytics():
+    """Returns complete research analytics payload (K-Means, SBM, SHAP, Evaluation, Ablation)."""
+    try:
+        from .ml.research_engine import get_research_engine
+        engine = get_research_engine()
+        return {
+            "evaluation_overview": engine.evaluation_overview,
+            "clustering": {
+                "optimal_k": engine.optimal_k,
+                "elbow_curve": engine.elbow_data,
+                "silhouette_curve": engine.silhouette_data,
+                "cluster_profiles": engine.cluster_profiles,
+        "scatter_points": getattr(engine, "kmeans_scatter_points", []),
+                "scatter_points": getattr(engine, "kmeans_scatter_points", [])
+            },
+            "sbm": {
+                "communities": engine.sbm_communities,
+                "block_probability_matrix": {
+                    "labels": [f"C{i+1}" for i in range(len(engine.block_prob_matrix))],
+                    "matrix": engine.block_prob_matrix
+                },
+                "network_metrics": engine.sbm_metrics
+            },
+            "shap": engine.shap_summary,
+            "ablation_study": engine.ablation_results
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Research analytics error: {e}")
+
+
+@app.get("/api/ml/clustering")
+@app.get("/ml/clustering")
+async def get_clustering():
+    """Get K-Means clustering analysis, elbow curve, and cluster profiles."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return {
+        "optimal_k": engine.optimal_k,
+        "elbow_curve": engine.elbow_data,
+        "silhouette_curve": engine.silhouette_data,
+        "cluster_profiles": engine.cluster_profiles,
+        "scatter_points": getattr(engine, "kmeans_scatter_points", [])
+    }
+
+
+@app.get("/api/ml/sbm")
+@app.get("/ml/sbm")
+async def get_sbm():
+    """Get Stochastic Block Model (SBM) network community detection and block probabilities."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return {
+        "communities": engine.sbm_communities,
+        "block_probability_matrix": {
+            "labels": [f"C{i+1}" for i in range(len(engine.block_prob_matrix))],
+            "matrix": engine.block_prob_matrix
+        },
+        "network_metrics": engine.sbm_metrics
+    }
+
+
+@app.get("/api/ml/shap/global")
+@app.get("/ml/shap/global")
+async def get_shap_global():
+    """Get global SHAP feature importance ranking and dependence curves."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return engine.shap_summary
+
+
+@app.post("/api/ml/explain")
+@app.post("/ml/explain")
+async def explain_instance(features: dict, model_type: str = Query(default="xgboost", pattern="^(xgboost|random_forest)$")):
+    """Get local SHAP waterfall and LIME explanations for a specific location."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return engine.explain_location(features, model_type=model_type)
+
+
+@app.get("/api/ml/evaluation")
+@app.get("/ml/evaluation")
+async def get_evaluation():
+    """Get detailed model performance metrics, confusion matrix, and residual curves."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return engine.evaluation_overview
+
+
+@app.get("/api/ml/ablation")
+@app.get("/ml/ablation")
+async def get_ablation():
+    """Get controlled experimental comparison (Baseline vs +KMeans vs +SBM vs +Both)."""
+    from .ml.research_engine import get_research_engine
+    engine = get_research_engine()
+    return {"experiments": engine.ablation_results}
 
 
 if __name__ == "__main__":

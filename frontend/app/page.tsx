@@ -19,6 +19,9 @@ import {
 import { t, type Language } from '@/lib/i18n';
 import { getRiskColor, getRiskBgColor, getRiskTextColor, getRiskBorderColor, getRiskLabel, formatDate } from '@/lib/utils';
 import type { ClimateAnalysis, LocationResult } from '@/lib/types';
+import MLModelsPanel from '@/components/MLModelsPanel';
+import ResearchAnalyticsDashboard from '@/components/ResearchAnalyticsDashboard';
+import { computeClientMLPredictions } from '@/lib/mlModels';
 
 // Dynamic import for Leaflet Map
 const MapComponent = dynamic(() => import('@/components/MapComponent'), {
@@ -113,7 +116,7 @@ function extractBestLocalityName(postOffices: any[]): string {
 }
 
 // Master Universal Location Resolver for ANY PIN or area worldwide
-async function resolveLocationData(query: string): Promise<{ fullName: string; areaName: string; cityName: string; lat: number; lon: number; pinCode?: string }> {
+export async function resolveLocationData(query: string): Promise<{ fullName: string; areaName: string; cityName: string; lat: number; lon: number; pinCode?: string }> {
   const q = query.trim();
 
   // 1. Direct match in local high-density directory
@@ -203,7 +206,7 @@ async function resolveLocationData(query: string): Promise<{ fullName: string; a
 }
 
 // Generates accurate environmental analysis for any location
-function getClimateAnalysisForPinOrCoords(pinCode?: string, lat?: number, lon?: number, customAreaName?: string): ClimateAnalysis {
+export function getClimateAnalysisForPinOrCoords(pinCode?: string, lat?: number, lon?: number, customAreaName?: string): ClimateAnalysis {
   // If coordinates or custom area name are provided, ALWAYS respect them! Do not overwrite with static centroid!
   const hasExplicitCoords = lat !== undefined && lon !== undefined;
   
@@ -344,6 +347,7 @@ function buildAnalysisObject(
       { name: 'OpenStreetMap & Global Geospatial Framework', name_hi: 'ओपनस्ट्रीटमैप एवं वैश्विक भू-स्थानिक ढांचा', type: 'Geospatial Spatial Framework', type_hi: 'भू-स्थानिक स्थानिक ढांचा', data_period: 'Current 2026', status: 'live' as const, confidence: 95, description: 'Water bodies, river basin channels, urban elevation contours', description_hi: 'जल निकाय, नदी घाटी चैनल, शहरी ऊंचाई कंटूर' },
     ],
     raw_features: { annual_rainfall_mm: rain, avg_temperature_c: temp, groundwater_level_m: gw, groundwater_decline_pct: gw_dec, elevation_m: elev, distance_to_water_km: dist_w, ndvi: 0.22, urban_density: 0.75 },
+    ml_predictions: computeClientMLPredictions(flood, water, heat, terrain, { annual_rainfall_mm: rain, avg_temperature_c: temp, groundwater_level_m: gw, groundwater_decline_pct: gw_dec, elevation_m: elev, distance_to_water_km: dist_w, flood_events_5yr: f_events, extreme_heat_days_yr: h_days }),
     analyzed_at: new Date().toISOString(),
     disclaimer: 'ClimaScore is an environmental risk indicator and geospatial decision-support tool. It is not a formal insurance policy, financial guarantee, legal title proof, or substitute for on-site structural engineering surveys.',
     disclaimer_hi: 'ClimaScore एक पर्यावरणीय जोखिम संकेतक और भू-स्थानिक निर्णय-सहायता प्रणाली है। यह संपत्ति सुरक्षा, बीमा पॉलिसी, कानूनी शीर्षक या ऑन-साइट सिविल इंजीनियरिंग सर्वेक्षण का विकल्प नहीं है।'
@@ -427,7 +431,7 @@ function RiskCard({ title, titleHi, score, icon: Icon, description, descriptionH
 // ========== MAIN COMPONENT ==========
 export default function Home() {
   const [lang, setLang] = useState<Language>('en');
-  const [page, setPage] = useState<'home' | 'analyze' | 'dashboard' | 'compare' | 'report' | 'about'>('home');
+  const [page, setPage] = useState<'home' | 'analyze' | 'dashboard' | 'compare' | 'report' | 'about' | 'research'>('home');
   const [mobileMenu, setMobileMenu] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState<LocationResult | null>(null);
@@ -705,6 +709,7 @@ export default function Home() {
             <button onClick={() => setPage('analyze')} className={`transition-colors ${page === 'analyze' || page === 'dashboard' ? 'text-slate-950 font-bold border-b-2 border-slate-900 pb-1' : 'text-slate-600 hover:text-slate-950'}`}>{t('analyze', lang)}</button>
             <button onClick={() => setPage('compare')} className={`transition-colors ${page === 'compare' ? 'text-slate-950 font-bold border-b-2 border-slate-900 pb-1' : 'text-slate-600 hover:text-slate-950'}`}>{t('compare', lang)}</button>
             <button onClick={() => setPage('about')} className={`transition-colors ${page === 'about' ? 'text-slate-950 font-bold border-b-2 border-slate-900 pb-1' : 'text-slate-600 hover:text-slate-950'}`}>{t('about', lang)}</button>
+            <button onClick={() => setPage('research')} className={`transition-colors ${page === 'research' ? 'text-slate-950 font-bold border-b-2 border-slate-900 pb-1' : 'text-slate-600 hover:text-slate-950'}`}>{t('research', lang)}</button>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -748,6 +753,7 @@ export default function Home() {
             <button onClick={() => { setPage('analyze'); setMobileMenu(false); }} className={`block w-full text-left font-bold text-base py-2 ${page === 'analyze' ? 'text-slate-950' : 'text-slate-600'}`}>{t('analyze', lang)}</button>
             <button onClick={() => { setPage('compare'); setMobileMenu(false); }} className={`block w-full text-left font-bold text-base py-2 ${page === 'compare' ? 'text-slate-950' : 'text-slate-600'}`}>{t('compare', lang)}</button>
             <button onClick={() => { setPage('about'); setMobileMenu(false); }} className={`block w-full text-left font-bold text-base py-2 ${page === 'about' ? 'text-slate-950' : 'text-slate-600'}`}>{t('about', lang)}</button>
+            <button onClick={() => { setPage('research'); setMobileMenu(false); }} className={`block w-full text-left font-bold text-base py-2 ${page === 'research' ? 'text-indigo-600 font-extrabold' : 'text-slate-600'}`}>{t('research', lang)}</button>
             
             {/* Mobile User Profile & Logout */}
             {authSession && (
@@ -1041,7 +1047,7 @@ export default function Home() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">{t('riskEngine', lang)}:</span>
-                      <span className="font-bold text-slate-900">Weighted Multi-Index Engine</span>
+                      <span className="font-bold text-slate-900">{lang === 'hi' ? 'भारित + एमएल एन्सेम्बल' : 'Weighted + ML Ensemble'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500 font-medium">{t('analyzed', lang)}:</span>
@@ -1147,6 +1153,13 @@ export default function Home() {
                   ))}
                 </div>
               </div>
+
+              {/* Machine Learning Models Panel */}
+              <MLModelsPanel
+                predictions={analysis.ml_predictions}
+                lang={lang}
+                onExploreResearch={() => setPage('research')}
+              />
 
               {/* Historical Trend Charts */}
               <div className="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 mb-10 shadow-sm">
@@ -1526,6 +1539,14 @@ export default function Home() {
               </div>
             </div>
           </div>
+        )}
+        {/* ==================== RESEARCH ANALYTICS PAGE ==================== */}
+        {page === 'research' && (
+          <ResearchAnalyticsDashboard
+            lang={lang}
+            currentAnalysis={analysis}
+            onNavigateBack={() => setPage(analysis ? 'dashboard' : 'home')}
+          />
         )}
       </main>
 

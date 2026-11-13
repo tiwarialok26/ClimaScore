@@ -16,6 +16,7 @@ const translations = {
     compare: 'Compare',
     about: 'About',
     dataSources: 'Data Sources',
+    research: 'Research Analytics',
     
     // Hero
     heroCta: 'Check a Location',
@@ -90,6 +91,11 @@ const translations = {
     riskEngine: 'Risk Engine',
     weightedMvp: 'Weighted Formula',
     xgboost: 'XGBoost Model',
+    randomForest: 'Random Forest Model',
+    logisticRegression: 'Logistic Regression Model',
+    mlEnsemble: 'ML Ensemble (Consensus)',
+    mlModelsSection: 'Trained Machine Learning Models',
+    mlModelsDesc: 'Independent evaluation by trained XGBoost, Random Forest, and Logistic Regression models',
     
     // Confidence
     confidenceTitle: 'Data Confidence',
@@ -159,6 +165,7 @@ const translations = {
     compare: 'तुलना',
     about: 'हमारे बारे में',
     dataSources: 'डेटा स्रोत',
+    research: 'अनुसंधान विश्लेषण',
     
     heroCta: 'स्थान जाँचें',
     heroDemo: 'डेमो देखें',
@@ -224,6 +231,11 @@ const translations = {
     riskEngine: 'जोखिम इंजन',
     weightedMvp: 'भारित सूत्र',
     xgboost: 'XGBoost मॉडल',
+    randomForest: 'रैंडम फ़ॉरेस्ट मॉडल',
+    logisticRegression: 'लॉजिस्टिक रिग्रेशन मॉडल',
+    mlEnsemble: 'एमएल एन्सेम्बल मॉडल',
+    mlModelsSection: 'प्रशिक्षित मशीन लर्निंग मॉडल',
+    mlModelsDesc: 'सत्यापित XGBoost, Random Forest और Logistic Regression प्रशिक्षित मॉडल',
     
     confidenceTitle: 'डेटा विश्वसनीयता',
     confidenceNote: 'विश्वसनीयता डेटा और मॉडल कवरेज का वर्णन करती है, संपत्ति सुरक्षा का नहीं।',

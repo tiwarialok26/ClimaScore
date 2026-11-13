@@ -25,6 +25,9 @@ class DataStatus(str, Enum):
 class EngineMode(str, Enum):
     WEIGHTED = "weighted-mvp"
     XGBOOST = "xgboost"
+    RANDOM_FOREST = "random-forest"
+    LOGISTIC_REGRESSION = "logistic-regression"
+    ML_ENSEMBLE = "ml-ensemble"
 
 
 # --- Location ---
@@ -105,6 +108,27 @@ class Recommendation(BaseModel):
     icon: str
 
 
+class MLModelPrediction(BaseModel):
+    """Individual ML model prediction result."""
+    name: str
+    type: Optional[str] = None
+    task: Optional[str] = None
+    predicted_score: Optional[int] = None
+    predicted_category: Optional[str] = None
+    risk_category: Optional[str] = None
+    confidence_probabilities: Optional[Dict[str, float]] = None
+    status: str = "active"
+    error: Optional[str] = None
+
+
+class MLPredictionResult(BaseModel):
+    """Ensemble ML prediction result with individual model outputs."""
+    ml_available: bool = False
+    ensemble_score: Optional[int] = None
+    ensemble_risk_category: Optional[str] = None
+    models: Dict[str, MLModelPrediction] = {}
+
+
 class ClimateAnalysisResponse(BaseModel):
     id: str
     location: LocationResult
@@ -123,6 +147,7 @@ class ClimateAnalysisResponse(BaseModel):
     recommendations: List[Recommendation]
     data_sources: List[DataSourceInfo]
     raw_features: Dict[str, Any]
+    ml_predictions: Optional[MLPredictionResult] = None
     analyzed_at: str
     disclaimer: str
     disclaimer_hi: str

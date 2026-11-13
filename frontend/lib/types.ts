@@ -2,7 +2,26 @@
 
 export type RiskLevel = 'Low' | 'Moderate' | 'High' | 'Very High';
 export type DataStatus = 'live' | 'cached' | 'demo' | 'unavailable';
-export type EngineMode = 'weighted-mvp' | 'xgboost';
+export type EngineMode = 'weighted-mvp' | 'xgboost' | 'random-forest' | 'logistic-regression' | 'ml-ensemble';
+
+export interface MLModelPrediction {
+  name: string;
+  type?: string;
+  task?: string;
+  predicted_score?: number;
+  predicted_category?: string;
+  risk_category?: string;
+  confidence_probabilities?: Record<string, number>;
+  status: string;
+  error?: string;
+}
+
+export interface MLPredictionResult {
+  ml_available: boolean;
+  ensemble_score?: number;
+  ensemble_risk_category?: string;
+  models: Record<string, MLModelPrediction>;
+}
 
 export interface LocationResult {
   id: string;
@@ -86,6 +105,7 @@ export interface ClimateAnalysis {
   recommendations: Recommendation[];
   data_sources: DataSourceInfo[];
   raw_features: Record<string, number | string>;
+  ml_predictions?: MLPredictionResult;
   analyzed_at: string;
   disclaimer: string;
   disclaimer_hi: string;

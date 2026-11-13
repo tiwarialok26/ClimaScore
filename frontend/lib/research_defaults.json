@@ -1,0 +1,3121 @@
+{
+  "evaluation_overview": {
+    "models_summary": [
+      {
+        "name": "XGBoost Regressor",
+        "type": "Gradient Boosting",
+        "accuracy": "98.60%",
+        "precision": 0.985,
+        "recall": 0.9871,
+        "f1_score": 0.9858,
+        "mae": 0.555,
+        "rmse": 1.01,
+        "r2": 0.9986,
+        "status": "Active"
+      },
+      {
+        "name": "Random Forest",
+        "type": "Bagging Ensemble (150 Trees)",
+        "accuracy": "98.50%",
+        "precision": 0.984,
+        "recall": 0.9863,
+        "f1_score": 0.9849,
+        "mae": 1.095,
+        "rmse": 1.51,
+        "r2": 0.9968,
+        "status": "Active"
+      },
+      {
+        "name": "Logistic Regression",
+        "type": "Multinomial Softmax",
+        "accuracy": "98.60%",
+        "precision": 0.985,
+        "recall": 0.9872,
+        "f1_score": 0.9859,
+        "mae": 1.466,
+        "rmse": 1.97,
+        "r2": 0.9946,
+        "status": "Active"
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "High",
+        "Low",
+        "Moderate",
+        "Very High"
+      ],
+      "matrix": [
+        [
+          253,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          271,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          218,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          244
+        ]
+      ]
+    },
+    "actual_vs_predicted": [
+      {
+        "index": 0,
+        "actual": 31,
+        "xgb_pred": 32,
+        "rf_pred": 32,
+        "xgb_residual": 0.54,
+        "rf_residual": 0.75
+      },
+      {
+        "index": 1,
+        "actual": 69,
+        "xgb_pred": 68,
+        "rf_pred": 67,
+        "xgb_residual": -1.44,
+        "rf_residual": -1.8
+      },
+      {
+        "index": 2,
+        "actual": 65,
+        "xgb_pred": 64,
+        "rf_pred": 64,
+        "xgb_residual": -0.63,
+        "rf_residual": -1.1
+      },
+      {
+        "index": 3,
+        "actual": 18,
+        "xgb_pred": 18,
+        "rf_pred": 17,
+        "xgb_residual": -0.37,
+        "rf_residual": -0.87
+      },
+      {
+        "index": 4,
+        "actual": 16,
+        "xgb_pred": 16,
+        "rf_pred": 16,
+        "xgb_residual": 0.08,
+        "rf_residual": -0.29
+      },
+      {
+        "index": 5,
+        "actual": 17,
+        "xgb_pred": 17,
+        "rf_pred": 17,
+        "xgb_residual": -0.4,
+        "rf_residual": -0.24
+      },
+      {
+        "index": 6,
+        "actual": 17,
+        "xgb_pred": 17,
+        "rf_pred": 18,
+        "xgb_residual": -0.17,
+        "rf_residual": 0.71
+      },
+      {
+        "index": 7,
+        "actual": 30,
+        "xgb_pred": 30,
+        "rf_pred": 30,
+        "xgb_residual": -0.47,
+        "rf_residual": -0.41
+      },
+      {
+        "index": 8,
+        "actual": 28,
+        "xgb_pred": 28,
+        "rf_pred": 29,
+        "xgb_residual": 0.08,
+        "rf_residual": 1.3
+      },
+      {
+        "index": 9,
+        "actual": 31,
+        "xgb_pred": 31,
+        "rf_pred": 31,
+        "xgb_residual": -0.22,
+        "rf_residual": -0.1
+      },
+      {
+        "index": 10,
+        "actual": 32,
+        "xgb_pred": 31,
+        "rf_pred": 31,
+        "xgb_residual": -0.89,
+        "rf_residual": -1.18
+      },
+      {
+        "index": 11,
+        "actual": 15,
+        "xgb_pred": 15,
+        "rf_pred": 15,
+        "xgb_residual": -0.36,
+        "rf_residual": 0.35
+      },
+      {
+        "index": 12,
+        "actual": 16,
+        "xgb_pred": 16,
+        "rf_pred": 17,
+        "xgb_residual": 0.09,
+        "rf_residual": 0.62
+      },
+      {
+        "index": 13,
+        "actual": 19,
+        "xgb_pred": 19,
+        "rf_pred": 19,
+        "xgb_residual": -0.32,
+        "rf_residual": -0.46
+      },
+      {
+        "index": 14,
+        "actual": 60,
+        "xgb_pred": 62,
+        "rf_pred": 64,
+        "xgb_residual": 2.09,
+        "rf_residual": 3.51
+      },
+      {
+        "index": 15,
+        "actual": 66,
+        "xgb_pred": 66,
+        "rf_pred": 67,
+        "xgb_residual": 0.44,
+        "rf_residual": 0.85
+      },
+      {
+        "index": 16,
+        "actual": 17,
+        "xgb_pred": 17,
+        "rf_pred": 17,
+        "xgb_residual": -0.07,
+        "rf_residual": 0.31
+      },
+      {
+        "index": 17,
+        "actual": 72,
+        "xgb_pred": 71,
+        "rf_pred": 69,
+        "xgb_residual": -1.43,
+        "rf_residual": -2.97
+      },
+      {
+        "index": 18,
+        "actual": 37,
+        "xgb_pred": 35,
+        "rf_pred": 33,
+        "xgb_residual": -2.18,
+        "rf_residual": -4.15
+      },
+      {
+        "index": 19,
+        "actual": 20,
+        "xgb_pred": 19,
+        "rf_pred": 19,
+        "xgb_residual": -0.58,
+        "rf_residual": -1.4
+      },
+      {
+        "index": 20,
+        "actual": 17,
+        "xgb_pred": 18,
+        "rf_pred": 17,
+        "xgb_residual": 0.56,
+        "rf_residual": 0.5
+      },
+      {
+        "index": 21,
+        "actual": 62,
+        "xgb_pred": 61,
+        "rf_pred": 62,
+        "xgb_residual": -0.55,
+        "rf_residual": 0.48
+      },
+      {
+        "index": 22,
+        "actual": 14,
+        "xgb_pred": 15,
+        "rf_pred": 15,
+        "xgb_residual": 0.63,
+        "rf_residual": 0.77
+      },
+      {
+        "index": 23,
+        "actual": 18,
+        "xgb_pred": 18,
+        "rf_pred": 18,
+        "xgb_residual": 0.06,
+        "rf_residual": -0.19
+      },
+      {
+        "index": 24,
+        "actual": 86,
+        "xgb_pred": 87,
+        "rf_pred": 86,
+        "xgb_residual": 0.87,
+        "rf_residual": 0.14
+      },
+      {
+        "index": 25,
+        "actual": 14,
+        "xgb_pred": 14,
+        "rf_pred": 15,
+        "xgb_residual": -0.03,
+        "rf_residual": 1.11
+      },
+      {
+        "index": 26,
+        "actual": 79,
+        "xgb_pred": 79,
+        "rf_pred": 80,
+        "xgb_residual": 0.33,
+        "rf_residual": 1.19
+      },
+      {
+        "index": 27,
+        "actual": 19,
+        "xgb_pred": 19,
+        "rf_pred": 18,
+        "xgb_residual": 0.27,
+        "rf_residual": -1.0
+      },
+      {
+        "index": 28,
+        "actual": 86,
+        "xgb_pred": 87,
+        "rf_pred": 86,
+        "xgb_residual": 0.68,
+        "rf_residual": -0.33
+      },
+      {
+        "index": 29,
+        "actual": 18,
+        "xgb_pred": 18,
+        "rf_pred": 18,
+        "xgb_residual": 0.47,
+        "rf_residual": 0.35
+      },
+      {
+        "index": 30,
+        "actual": 34,
+        "xgb_pred": 32,
+        "rf_pred": 32,
+        "xgb_residual": -1.53,
+        "rf_residual": -2.3
+      },
+      {
+        "index": 31,
+        "actual": 16,
+        "xgb_pred": 16,
+        "rf_pred": 16,
+        "xgb_residual": 0.21,
+        "rf_residual": 0.34
+      },
+      {
+        "index": 32,
+        "actual": 80,
+        "xgb_pred": 80,
+        "rf_pred": 81,
+        "xgb_residual": -0.2,
+        "rf_residual": 0.74
+      },
+      {
+        "index": 33,
+        "actual": 85,
+        "xgb_pred": 85,
+        "rf_pred": 84,
+        "xgb_residual": 0.07,
+        "rf_residual": -0.74
+      },
+      {
+        "index": 34,
+        "actual": 29,
+        "xgb_pred": 29,
+        "rf_pred": 29,
+        "xgb_residual": -0.02,
+        "rf_residual": 0.33
+      },
+      {
+        "index": 35,
+        "actual": 67,
+        "xgb_pred": 67,
+        "rf_pred": 66,
+        "xgb_residual": 0.02,
+        "rf_residual": -1.0
+      },
+      {
+        "index": 36,
+        "actual": 67,
+        "xgb_pred": 67,
+        "rf_pred": 67,
+        "xgb_residual": -0.32,
+        "rf_residual": -0.17
+      },
+      {
+        "index": 37,
+        "actual": 85,
+        "xgb_pred": 85,
+        "rf_pred": 85,
+        "xgb_residual": -0.09,
+        "rf_residual": -0.45
+      },
+      {
+        "index": 38,
+        "actual": 79,
+        "xgb_pred": 79,
+        "rf_pred": 81,
+        "xgb_residual": 0.24,
+        "rf_residual": 1.76
+      },
+      {
+        "index": 39,
+        "actual": 30,
+        "xgb_pred": 30,
+        "rf_pred": 30,
+        "xgb_residual": 0.07,
+        "rf_residual": 0.31
+      }
+    ],
+    "residual_distribution": [
+      {
+        "bin": "-20.8 to -18.8",
+        "count": 1
+      },
+      {
+        "bin": "-18.8 to -16.8",
+        "count": 0
+      },
+      {
+        "bin": "-16.8 to -14.8",
+        "count": 0
+      },
+      {
+        "bin": "-14.8 to -12.8",
+        "count": 0
+      },
+      {
+        "bin": "-12.8 to -10.8",
+        "count": 0
+      },
+      {
+        "bin": "-10.8 to -8.8",
+        "count": 0
+      },
+      {
+        "bin": "-8.8 to -6.7",
+        "count": 0
+      },
+      {
+        "bin": "-6.7 to -4.7",
+        "count": 0
+      },
+      {
+        "bin": "-4.7 to -2.7",
+        "count": 4
+      },
+      {
+        "bin": "-2.7 to -0.7",
+        "count": 112
+      },
+      {
+        "bin": "-0.7 to 1.3",
+        "count": 832
+      },
+      {
+        "bin": "1.3 to 3.3",
+        "count": 51
+      }
+    ]
+  },
+  "clustering": {
+    "optimal_k": 4,
+    "elbow_curve": [
+      {
+        "k": 2,
+        "inertia": 20693.21
+      },
+      {
+        "k": 3,
+        "inertia": 15746.26
+      },
+      {
+        "k": 4,
+        "inertia": 11212.03
+      },
+      {
+        "k": 5,
+        "inertia": 8771.01
+      },
+      {
+        "k": 6,
+        "inertia": 7643.63
+      },
+      {
+        "k": 7,
+        "inertia": 6477.12
+      },
+      {
+        "k": 8,
+        "inertia": 5722.73
+      }
+    ],
+    "silhouette_curve": [
+      {
+        "k": 2,
+        "silhouette": 0.4992
+      },
+      {
+        "k": 3,
+        "silhouette": 0.3985
+      },
+      {
+        "k": 4,
+        "silhouette": 0.4138
+      },
+      {
+        "k": 5,
+        "silhouette": 0.4491
+      },
+      {
+        "k": 6,
+        "silhouette": 0.4593
+      },
+      {
+        "k": 7,
+        "silhouette": 0.4831
+      },
+      {
+        "k": 8,
+        "silhouette": 0.4394
+      }
+    ],
+    "cluster_profiles": [
+      {
+        "cluster_id": 0,
+        "name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "name_hi": "\u092e\u0927\u094d\u092f\u092e \u0936\u0939\u0930\u0940 \u0924\u093e\u092a \u0926\u094d\u0935\u0940\u092a (\u091c\u0932\u094b\u0922\u093c \u092e\u0948\u0926\u093e\u0928\u0940 \u0915\u094d\u0937\u0947\u0924\u094d\u0930)",
+        "risk_tier": "Moderate",
+        "color": "#f59e0b",
+        "location_count": 15,
+        "locations": [
+          {
+            "name": "Civil Lines, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.4725,
+            "lon": 80.346
+          },
+          {
+            "name": "Fazalganj, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.452,
+            "lon": 80.312
+          },
+          {
+            "name": "Kakadeo, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.48,
+            "lon": 80.298
+          },
+          {
+            "name": "Govind Nagar, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.438,
+            "lon": 80.308
+          },
+          {
+            "name": "Kidwai Nagar, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.435,
+            "lon": 80.335
+          },
+          {
+            "name": "Nawabganj, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.495,
+            "lon": 80.31
+          },
+          {
+            "name": "Shyam Nagar, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.4255,
+            "lon": 80.3439
+          },
+          {
+            "name": "Kalyanpur, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.505,
+            "lon": 80.26
+          },
+          {
+            "name": "Panki, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.465,
+            "lon": 80.245
+          },
+          {
+            "name": "Jajmau, Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.425,
+            "lon": 80.395
+          },
+          {
+            "name": "Hazratganj, Lucknow",
+            "city": "Lucknow",
+            "state": "Uttar Pradesh",
+            "lat": 26.85,
+            "lon": 80.945
+          },
+          {
+            "name": "Gomti Nagar, Lucknow",
+            "city": "Lucknow",
+            "state": "Uttar Pradesh",
+            "lat": 26.865,
+            "lon": 80.998
+          },
+          {
+            "name": "Aliganj, Lucknow",
+            "city": "Lucknow",
+            "state": "Uttar Pradesh",
+            "lat": 26.89,
+            "lon": 80.94
+          },
+          {
+            "name": "Connaught Place, New Delhi",
+            "city": "New Delhi",
+            "state": "Delhi",
+            "lat": 28.6315,
+            "lon": 77.2167
+          },
+          {
+            "name": "Rohini, New Delhi",
+            "city": "New Delhi",
+            "state": "Delhi",
+            "lat": 28.718,
+            "lon": 77.1025
+          }
+        ],
+        "avg_rainfall_mm": 849.8,
+        "avg_temperature_c": 26.0,
+        "avg_groundwater_m": 19.6,
+        "avg_elevation_m": 136.8,
+        "avg_lst_c": 38.6,
+        "description": "Cluster 0 (Moderate Risk) encompasses 15 benchmark localities characterized by 850mm annual rainfall, 19.6m groundwater depth, and 26.0\u00b0C baseline temperature."
+      },
+      {
+        "cluster_id": 1,
+        "name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "name_hi": "\u0905\u0924\u094d\u092f\u0927\u093f\u0915 \u0935\u0930\u094d\u0937\u093e \u090f\u0935\u0902 \u092c\u093e\u0922\u093c \u092a\u094d\u0930\u092d\u093e\u0935\u093f\u0924 \u0928\u093f\u091a\u0932\u093e \u092d\u0942\u092d\u093e\u0917 (\u0924\u091f\u0940\u092f \u0921\u0947\u0932\u094d\u091f\u093e)",
+        "risk_tier": "Very High",
+        "color": "#ef4444",
+        "location_count": 7,
+        "locations": [
+          {
+            "name": "Fort, Mumbai",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "lat": 18.9322,
+            "lon": 72.8355
+          },
+          {
+            "name": "Bandra West, Mumbai",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "lat": 19.0596,
+            "lon": 72.8295
+          },
+          {
+            "name": "Andheri East, Mumbai",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "lat": 19.1136,
+            "lon": 72.8697
+          },
+          {
+            "name": "George Town, Chennai",
+            "city": "Chennai",
+            "state": "Tamil Nadu",
+            "lat": 13.09,
+            "lon": 80.285
+          },
+          {
+            "name": "Mylapore, Chennai",
+            "city": "Chennai",
+            "state": "Tamil Nadu",
+            "lat": 13.0368,
+            "lon": 80.2676
+          },
+          {
+            "name": "BBD Bagh, Kolkata",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "lat": 22.5726,
+            "lon": 88.3539
+          },
+          {
+            "name": "Salt Lake, Kolkata",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "lat": 22.58,
+            "lon": 88.42
+          }
+        ],
+        "avg_rainfall_mm": 1994.3,
+        "avg_temperature_c": 27.5,
+        "avg_groundwater_m": 9.0,
+        "avg_elevation_m": 10.3,
+        "avg_lst_c": 36.1,
+        "description": "Cluster 1 (Very High Risk) encompasses 7 benchmark localities characterized by 1994mm annual rainfall, 9.0m groundwater depth, and 27.5\u00b0C baseline temperature."
+      },
+      {
+        "cluster_id": 2,
+        "name": "High Elevation Climate Resilient (Upland Valley)",
+        "name_hi": "\u092a\u094d\u0930\u093e\u0915\u0943\u0924\u093f\u0915 \u090a\u0902\u091a\u093e\u0908 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0932\u091a\u0940\u0932\u093e \u0915\u094d\u0937\u0947\u0924\u094d\u0930 (\u092a\u0930\u094d\u0935\u0924\u0940\u092f \u0918\u093e\u091f\u0940)",
+        "risk_tier": "Low",
+        "color": "#22c55e",
+        "location_count": 4,
+        "locations": [
+          {
+            "name": "IIT Kanpur",
+            "city": "Kanpur",
+            "state": "Uttar Pradesh",
+            "lat": 26.512,
+            "lon": 80.233
+          },
+          {
+            "name": "MG Road, Bengaluru",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "lat": 12.9756,
+            "lon": 77.6066
+          },
+          {
+            "name": "Indiranagar, Bengaluru",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "lat": 12.9784,
+            "lon": 77.6408
+          },
+          {
+            "name": "Whitefield, Bengaluru",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "lat": 12.9698,
+            "lon": 77.7499
+          }
+        ],
+        "avg_rainfall_mm": 935.0,
+        "avg_temperature_c": 24.0,
+        "avg_groundwater_m": 22.0,
+        "avg_elevation_m": 715.2,
+        "avg_lst_c": 32.8,
+        "description": "Cluster 2 (Low Risk) encompasses 4 benchmark localities characterized by 935mm annual rainfall, 22.0m groundwater depth, and 24.0\u00b0C baseline temperature."
+      },
+      {
+        "cluster_id": 3,
+        "name": "Arid & Severe Water Depletion (Plateau/Desert)",
+        "name_hi": "\u0936\u0941\u0937\u094d\u0915 \u090f\u0935\u0902 \u0917\u0902\u092d\u0940\u0930 \u091c\u0932 \u0924\u0928\u093e\u0935 \u0915\u094d\u0937\u0947\u0924\u094d\u0930 (\u092a\u0920\u093e\u0930 / \u092e\u0930\u0941\u0938\u094d\u0925\u0932)",
+        "risk_tier": "High",
+        "color": "#f97316",
+        "location_count": 2,
+        "locations": [
+          {
+            "name": "C-Scheme, Jaipur",
+            "city": "Jaipur",
+            "state": "Rajasthan",
+            "lat": 26.9124,
+            "lon": 75.7873
+          },
+          {
+            "name": "Malviya Nagar, Jaipur",
+            "city": "Jaipur",
+            "state": "Rajasthan",
+            "lat": 26.853,
+            "lon": 75.819
+          }
+        ],
+        "avg_rainfall_mm": 520.0,
+        "avg_temperature_c": 25.8,
+        "avg_groundwater_m": 31.8,
+        "avg_elevation_m": 433.0,
+        "avg_lst_c": 41.8,
+        "description": "Cluster 3 (High Risk) encompasses 2 benchmark localities characterized by 520mm annual rainfall, 31.8m groundwater depth, and 25.8\u00b0C baseline temperature."
+      }
+    ],
+    "scatter_points": [
+      {
+        "name": "Centroid (Cluster 0)",
+        "city": "Centroid",
+        "rainfall": 849.8,
+        "groundwater": 19.6,
+        "temp": 26.0,
+        "elevation": 136.8,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": true
+      },
+      {
+        "name": "Centroid (Cluster 1)",
+        "city": "Centroid",
+        "rainfall": 1994.3,
+        "groundwater": 9.0,
+        "temp": 27.5,
+        "elevation": 10.3,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": true
+      },
+      {
+        "name": "Centroid (Cluster 2)",
+        "city": "Centroid",
+        "rainfall": 935.0,
+        "groundwater": 22.0,
+        "temp": 24.0,
+        "elevation": 715.2,
+        "cluster_id": 2,
+        "cluster_name": "High Elevation Climate Resilient (Upland Valley)",
+        "color": "#22c55e",
+        "is_centroid": true
+      },
+      {
+        "name": "Centroid (Cluster 3)",
+        "city": "Centroid",
+        "rainfall": 520.0,
+        "groundwater": 31.8,
+        "temp": 25.8,
+        "elevation": 433.0,
+        "cluster_id": 3,
+        "cluster_name": "Arid & Severe Water Depletion (Plateau/Desert)",
+        "color": "#f97316",
+        "is_centroid": true
+      },
+      {
+        "name": "Civil Lines, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 19.5,
+        "temp": 26.1,
+        "elevation": 126.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Fazalganj, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 23.5,
+        "temp": 26.5,
+        "elevation": 124.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Kakadeo, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 21.0,
+        "temp": 26.3,
+        "elevation": 128.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Govind Nagar, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 20.5,
+        "temp": 26.2,
+        "elevation": 123.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Kidwai Nagar, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 18.2,
+        "temp": 26.0,
+        "elevation": 121.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Nawabganj, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 16.0,
+        "temp": 25.4,
+        "elevation": 130.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Shyam Nagar, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 20.0,
+        "temp": 26.1,
+        "elevation": 124.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Kalyanpur, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 19.0,
+        "temp": 25.6,
+        "elevation": 134.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "IIT Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 16.5,
+        "temp": 25.0,
+        "elevation": 136.0,
+        "cluster_id": 2,
+        "cluster_name": "High Elevation Climate Resilient (Upland Valley)",
+        "color": "#22c55e",
+        "is_centroid": false
+      },
+      {
+        "name": "Panki, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 22.0,
+        "temp": 26.8,
+        "elevation": 127.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Jajmau, Kanpur",
+        "city": "Kanpur",
+        "rainfall": 840.0,
+        "groundwater": 24.0,
+        "temp": 26.4,
+        "elevation": 118.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Hazratganj, Lucknow",
+        "city": "Lucknow",
+        "rainfall": 920.0,
+        "groundwater": 16.4,
+        "temp": 25.8,
+        "elevation": 123.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Gomti Nagar, Lucknow",
+        "city": "Lucknow",
+        "rainfall": 920.0,
+        "groundwater": 17.5,
+        "temp": 25.9,
+        "elevation": 121.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Aliganj, Lucknow",
+        "city": "Lucknow",
+        "rainfall": 920.0,
+        "groundwater": 15.8,
+        "temp": 25.6,
+        "elevation": 125.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Connaught Place, New Delhi",
+        "city": "New Delhi",
+        "rainfall": 797.0,
+        "groundwater": 18.5,
+        "temp": 25.2,
+        "elevation": 216.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "Rohini, New Delhi",
+        "city": "New Delhi",
+        "rainfall": 790.0,
+        "groundwater": 22.0,
+        "temp": 25.8,
+        "elevation": 212.0,
+        "cluster_id": 0,
+        "cluster_name": "Moderate Urban Heat Island (Alluvial Plains)",
+        "color": "#f59e0b",
+        "is_centroid": false
+      },
+      {
+        "name": "C-Scheme, Jaipur",
+        "city": "Jaipur",
+        "rainfall": 520.0,
+        "groundwater": 32.5,
+        "temp": 25.9,
+        "elevation": 431.0,
+        "cluster_id": 3,
+        "cluster_name": "Arid & Severe Water Depletion (Plateau/Desert)",
+        "color": "#f97316",
+        "is_centroid": false
+      },
+      {
+        "name": "Malviya Nagar, Jaipur",
+        "city": "Jaipur",
+        "rainfall": 520.0,
+        "groundwater": 31.0,
+        "temp": 25.7,
+        "elevation": 435.0,
+        "cluster_id": 3,
+        "cluster_name": "Arid & Severe Water Depletion (Plateau/Desert)",
+        "color": "#f97316",
+        "is_centroid": false
+      },
+      {
+        "name": "Fort, Mumbai",
+        "city": "Mumbai",
+        "rainfall": 2480.0,
+        "groundwater": 8.2,
+        "temp": 27.1,
+        "elevation": 14.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "Bandra West, Mumbai",
+        "city": "Mumbai",
+        "rainfall": 2450.0,
+        "groundwater": 7.8,
+        "temp": 26.8,
+        "elevation": 16.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "Andheri East, Mumbai",
+        "city": "Mumbai",
+        "rainfall": 2520.0,
+        "groundwater": 9.0,
+        "temp": 27.5,
+        "elevation": 12.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "MG Road, Bengaluru",
+        "city": "Bengaluru",
+        "rainfall": 970.0,
+        "groundwater": 22.4,
+        "temp": 23.6,
+        "elevation": 920.0,
+        "cluster_id": 2,
+        "cluster_name": "High Elevation Climate Resilient (Upland Valley)",
+        "color": "#22c55e",
+        "is_centroid": false
+      },
+      {
+        "name": "Indiranagar, Bengaluru",
+        "city": "Bengaluru",
+        "rainfall": 970.0,
+        "groundwater": 21.0,
+        "temp": 23.4,
+        "elevation": 915.0,
+        "cluster_id": 2,
+        "cluster_name": "High Elevation Climate Resilient (Upland Valley)",
+        "color": "#22c55e",
+        "is_centroid": false
+      },
+      {
+        "name": "Whitefield, Bengaluru",
+        "city": "Bengaluru",
+        "rainfall": 960.0,
+        "groundwater": 28.0,
+        "temp": 24.0,
+        "elevation": 890.0,
+        "cluster_id": 2,
+        "cluster_name": "High Elevation Climate Resilient (Upland Valley)",
+        "color": "#22c55e",
+        "is_centroid": false
+      },
+      {
+        "name": "George Town, Chennai",
+        "city": "Chennai",
+        "rainfall": 1400.0,
+        "groundwater": 12.8,
+        "temp": 28.6,
+        "elevation": 6.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "Mylapore, Chennai",
+        "city": "Chennai",
+        "rainfall": 1400.0,
+        "groundwater": 11.5,
+        "temp": 28.4,
+        "elevation": 8.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "BBD Bagh, Kolkata",
+        "city": "Kolkata",
+        "rainfall": 1850.0,
+        "groundwater": 6.5,
+        "temp": 26.8,
+        "elevation": 9.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      },
+      {
+        "name": "Salt Lake, Kolkata",
+        "city": "Kolkata",
+        "rainfall": 1860.0,
+        "groundwater": 7.2,
+        "temp": 27.0,
+        "elevation": 7.0,
+        "cluster_id": 1,
+        "cluster_name": "High Precipitation & Deltaic Floodplain (Coastal Lowland)",
+        "color": "#ef4444",
+        "is_centroid": false
+      }
+    ]
+  },
+  "sbm": {
+    "communities": {
+      "num_communities": 8,
+      "communities": [
+        {
+          "community_id": 0,
+          "name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)",
+          "size": 11,
+          "nodes": [
+            "loc-208013",
+            "loc-208016",
+            "loc-208017",
+            "loc-208002",
+            "loc-208006",
+            "loc-208001",
+            "loc-208011",
+            "loc-208020",
+            "loc-208005",
+            "loc-208024",
+            "loc-208012"
+          ],
+          "node_details": [
+            {
+              "id": "loc-208013",
+              "name": "Shyam Nagar, Kanpur",
+              "lat": 26.4255,
+              "lon": 80.3439,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208016",
+              "name": "Kalyanpur, Kanpur",
+              "lat": 26.505,
+              "lon": 80.26,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208017",
+              "name": "IIT Kanpur",
+              "lat": 26.512,
+              "lon": 80.233,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208002",
+              "name": "Fazalganj, Kanpur",
+              "lat": 26.452,
+              "lon": 80.312,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208006",
+              "name": "Govind Nagar, Kanpur",
+              "lat": 26.438,
+              "lon": 80.308,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208001",
+              "name": "Civil Lines, Kanpur",
+              "lat": 26.4725,
+              "lon": 80.346,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208011",
+              "name": "Kidwai Nagar, Kanpur",
+              "lat": 26.435,
+              "lon": 80.335,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208020",
+              "name": "Panki, Kanpur",
+              "lat": 26.465,
+              "lon": 80.245,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208005",
+              "name": "Kakadeo, Kanpur",
+              "lat": 26.48,
+              "lon": 80.298,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208024",
+              "name": "Jajmau, Kanpur",
+              "lat": 26.425,
+              "lon": 80.395,
+              "city": "Kanpur"
+            },
+            {
+              "id": "loc-208012",
+              "name": "Nawabganj, Kanpur",
+              "lat": 26.495,
+              "lon": 80.31,
+              "city": "Kanpur"
+            }
+          ]
+        },
+        {
+          "community_id": 1,
+          "name": "Western Arid-Continental Zone (Delhi-Jaipur)",
+          "size": 3,
+          "nodes": [
+            "loc-226001",
+            "loc-226024",
+            "loc-226010"
+          ],
+          "node_details": [
+            {
+              "id": "loc-226001",
+              "name": "Hazratganj, Lucknow",
+              "lat": 26.85,
+              "lon": 80.945,
+              "city": "Lucknow"
+            },
+            {
+              "id": "loc-226024",
+              "name": "Aliganj, Lucknow",
+              "lat": 26.89,
+              "lon": 80.94,
+              "city": "Lucknow"
+            },
+            {
+              "id": "loc-226010",
+              "name": "Gomti Nagar, Lucknow",
+              "lat": 26.865,
+              "lon": 80.998,
+              "city": "Lucknow"
+            }
+          ]
+        },
+        {
+          "community_id": 2,
+          "name": "Deccan Plateau Hydro-Regime (Bengaluru)",
+          "size": 2,
+          "nodes": [
+            "loc-110001",
+            "loc-110085"
+          ],
+          "node_details": [
+            {
+              "id": "loc-110001",
+              "name": "Connaught Place, New Delhi",
+              "lat": 28.6315,
+              "lon": 77.2167,
+              "city": "New Delhi"
+            },
+            {
+              "id": "loc-110085",
+              "name": "Rohini, New Delhi",
+              "lat": 28.718,
+              "lon": 77.1025,
+              "city": "New Delhi"
+            }
+          ]
+        },
+        {
+          "community_id": 3,
+          "name": "Coastal Marine Inundation Front (Mumbai-Chennai-Kolkata)",
+          "size": 2,
+          "nodes": [
+            "loc-302001",
+            "loc-302017"
+          ],
+          "node_details": [
+            {
+              "id": "loc-302001",
+              "name": "C-Scheme, Jaipur",
+              "lat": 26.9124,
+              "lon": 75.7873,
+              "city": "Jaipur"
+            },
+            {
+              "id": "loc-302017",
+              "name": "Malviya Nagar, Jaipur",
+              "lat": 26.853,
+              "lon": 75.819,
+              "city": "Jaipur"
+            }
+          ]
+        },
+        {
+          "community_id": 4,
+          "name": "Community 4",
+          "size": 3,
+          "nodes": [
+            "loc-400069",
+            "loc-400050",
+            "loc-400001"
+          ],
+          "node_details": [
+            {
+              "id": "loc-400069",
+              "name": "Andheri East, Mumbai",
+              "lat": 19.1136,
+              "lon": 72.8697,
+              "city": "Mumbai"
+            },
+            {
+              "id": "loc-400050",
+              "name": "Bandra West, Mumbai",
+              "lat": 19.0596,
+              "lon": 72.8295,
+              "city": "Mumbai"
+            },
+            {
+              "id": "loc-400001",
+              "name": "Fort, Mumbai",
+              "lat": 18.9322,
+              "lon": 72.8355,
+              "city": "Mumbai"
+            }
+          ]
+        },
+        {
+          "community_id": 5,
+          "name": "Community 5",
+          "size": 3,
+          "nodes": [
+            "loc-560038",
+            "loc-560066",
+            "loc-560001"
+          ],
+          "node_details": [
+            {
+              "id": "loc-560038",
+              "name": "Indiranagar, Bengaluru",
+              "lat": 12.9784,
+              "lon": 77.6408,
+              "city": "Bengaluru"
+            },
+            {
+              "id": "loc-560066",
+              "name": "Whitefield, Bengaluru",
+              "lat": 12.9698,
+              "lon": 77.7499,
+              "city": "Bengaluru"
+            },
+            {
+              "id": "loc-560001",
+              "name": "MG Road, Bengaluru",
+              "lat": 12.9756,
+              "lon": 77.6066,
+              "city": "Bengaluru"
+            }
+          ]
+        },
+        {
+          "community_id": 6,
+          "name": "Community 6",
+          "size": 2,
+          "nodes": [
+            "loc-600001",
+            "loc-600004"
+          ],
+          "node_details": [
+            {
+              "id": "loc-600001",
+              "name": "George Town, Chennai",
+              "lat": 13.09,
+              "lon": 80.285,
+              "city": "Chennai"
+            },
+            {
+              "id": "loc-600004",
+              "name": "Mylapore, Chennai",
+              "lat": 13.0368,
+              "lon": 80.2676,
+              "city": "Chennai"
+            }
+          ]
+        },
+        {
+          "community_id": 7,
+          "name": "Community 7",
+          "size": 2,
+          "nodes": [
+            "loc-700001",
+            "loc-700091"
+          ],
+          "node_details": [
+            {
+              "id": "loc-700001",
+              "name": "BBD Bagh, Kolkata",
+              "lat": 22.5726,
+              "lon": 88.3539,
+              "city": "Kolkata"
+            },
+            {
+              "id": "loc-700091",
+              "name": "Salt Lake, Kolkata",
+              "lat": 22.58,
+              "lon": 88.42,
+              "city": "Kolkata"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "loc-208001",
+          "target": "loc-208002",
+          "weight": 0.711,
+          "dist_km": 4.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208005",
+          "weight": 0.674,
+          "dist_km": 4.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208006",
+          "weight": 0.65,
+          "dist_km": 5.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208011",
+          "weight": 0.699,
+          "dist_km": 4.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208012",
+          "weight": 0.696,
+          "dist_km": 4.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208013",
+          "weight": 0.657,
+          "dist_km": 5.2,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208016",
+          "weight": 0.519,
+          "dist_km": 9.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208017",
+          "weight": 0.453,
+          "dist_km": 12.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208020",
+          "weight": 0.498,
+          "dist_km": 10.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208001",
+          "target": "loc-208024",
+          "weight": 0.582,
+          "dist_km": 7.2,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208005",
+          "weight": 0.746,
+          "dist_km": 3.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208006",
+          "weight": 0.862,
+          "dist_km": 1.6,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208011",
+          "weight": 0.771,
+          "dist_km": 3.0,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208012",
+          "weight": 0.677,
+          "dist_km": 4.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208013",
+          "weight": 0.698,
+          "dist_km": 4.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208016",
+          "weight": 0.561,
+          "dist_km": 7.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208017",
+          "weight": 0.493,
+          "dist_km": 10.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208020",
+          "weight": 0.595,
+          "dist_km": 6.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208002",
+          "target": "loc-208024",
+          "weight": 0.533,
+          "dist_km": 8.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208006",
+          "weight": 0.677,
+          "dist_km": 4.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208011",
+          "weight": 0.617,
+          "dist_km": 6.2,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208012",
+          "weight": 0.83,
+          "dist_km": 2.0,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208013",
+          "weight": 0.569,
+          "dist_km": 7.6,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208016",
+          "weight": 0.681,
+          "dist_km": 4.7,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208017",
+          "weight": 0.576,
+          "dist_km": 7.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208020",
+          "weight": 0.644,
+          "dist_km": 5.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208005",
+          "target": "loc-208024",
+          "weight": 0.467,
+          "dist_km": 11.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208011",
+          "weight": 0.787,
+          "dist_km": 2.7,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208012",
+          "weight": 0.612,
+          "dist_km": 6.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208013",
+          "weight": 0.723,
+          "dist_km": 3.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208016",
+          "weight": 0.531,
+          "dist_km": 8.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208017",
+          "weight": 0.474,
+          "dist_km": 11.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208020",
+          "weight": 0.59,
+          "dist_km": 6.9,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208006",
+          "target": "loc-208024",
+          "weight": 0.533,
+          "dist_km": 8.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208012",
+          "weight": 0.585,
+          "dist_km": 7.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208013",
+          "weight": 0.879,
+          "dist_km": 1.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208016",
+          "weight": 0.482,
+          "dist_km": 10.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208017",
+          "weight": 0.43,
+          "dist_km": 13.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208020",
+          "weight": 0.512,
+          "dist_km": 9.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208011",
+          "target": "loc-208024",
+          "weight": 0.622,
+          "dist_km": 6.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208012",
+          "target": "loc-208013",
+          "weight": 0.543,
+          "dist_km": 8.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208012",
+          "target": "loc-208016",
+          "weight": 0.663,
+          "dist_km": 5.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208012",
+          "target": "loc-208017",
+          "weight": 0.559,
+          "dist_km": 7.9,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208012",
+          "target": "loc-208020",
+          "weight": 0.579,
+          "dist_km": 7.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208012",
+          "target": "loc-208024",
+          "weight": 0.466,
+          "dist_km": 11.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208013",
+          "target": "loc-208016",
+          "weight": 0.452,
+          "dist_km": 12.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208013",
+          "target": "loc-208017",
+          "weight": 0.406,
+          "dist_km": 14.6,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208013",
+          "target": "loc-208020",
+          "weight": 0.482,
+          "dist_km": 10.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208013",
+          "target": "loc-208024",
+          "weight": 0.663,
+          "dist_km": 5.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208016",
+          "target": "loc-208017",
+          "weight": 0.782,
+          "dist_km": 2.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208016",
+          "target": "loc-208020",
+          "weight": 0.681,
+          "dist_km": 4.7,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208016",
+          "target": "loc-208024",
+          "weight": 0.383,
+          "dist_km": 16.1,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208017",
+          "target": "loc-208020",
+          "weight": 0.651,
+          "dist_km": 5.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208017",
+          "target": "loc-208024",
+          "weight": 0.348,
+          "dist_km": 18.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-208020",
+          "target": "loc-208024",
+          "weight": 0.391,
+          "dist_km": 15.6,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-226001",
+          "target": "loc-226010",
+          "weight": 0.645,
+          "dist_km": 5.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-226001",
+          "target": "loc-226024",
+          "weight": 0.691,
+          "dist_km": 4.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-226010",
+          "target": "loc-226024",
+          "weight": 0.611,
+          "dist_km": 6.4,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-110001",
+          "target": "loc-110085",
+          "weight": 0.405,
+          "dist_km": 14.7,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-302001",
+          "target": "loc-302017",
+          "weight": 0.578,
+          "dist_km": 7.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-400001",
+          "target": "loc-400050",
+          "weight": 0.414,
+          "dist_km": 14.2,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-400001",
+          "target": "loc-400069",
+          "weight": 0.328,
+          "dist_km": 20.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-400050",
+          "target": "loc-400069",
+          "weight": 0.577,
+          "dist_km": 7.3,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-560001",
+          "target": "loc-560038",
+          "weight": 0.729,
+          "dist_km": 3.7,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-560001",
+          "target": "loc-560066",
+          "weight": 0.392,
+          "dist_km": 15.5,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-560038",
+          "target": "loc-560066",
+          "weight": 0.458,
+          "dist_km": 11.8,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-600001",
+          "target": "loc-600004",
+          "weight": 0.617,
+          "dist_km": 6.2,
+          "type": "spatial"
+        },
+        {
+          "source": "loc-700001",
+          "target": "loc-700091",
+          "weight": 0.594,
+          "dist_km": 6.8,
+          "type": "spatial"
+        }
+      ],
+      "total_nodes": 28,
+      "total_edges": 68,
+      "modularity": 0.3153,
+      "node_assignments": {
+        "loc-208013": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208016": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208017": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208002": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208006": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208001": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208011": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208020": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208005": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208024": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-208012": {
+          "community_id": 0,
+          "community_name": "Upper Gangetic Urban Corridor (Kanpur-Lucknow)"
+        },
+        "loc-226001": {
+          "community_id": 1,
+          "community_name": "Western Arid-Continental Zone (Delhi-Jaipur)"
+        },
+        "loc-226024": {
+          "community_id": 1,
+          "community_name": "Western Arid-Continental Zone (Delhi-Jaipur)"
+        },
+        "loc-226010": {
+          "community_id": 1,
+          "community_name": "Western Arid-Continental Zone (Delhi-Jaipur)"
+        },
+        "loc-110001": {
+          "community_id": 2,
+          "community_name": "Deccan Plateau Hydro-Regime (Bengaluru)"
+        },
+        "loc-110085": {
+          "community_id": 2,
+          "community_name": "Deccan Plateau Hydro-Regime (Bengaluru)"
+        },
+        "loc-302001": {
+          "community_id": 3,
+          "community_name": "Coastal Marine Inundation Front (Mumbai-Chennai-Kolkata)"
+        },
+        "loc-302017": {
+          "community_id": 3,
+          "community_name": "Coastal Marine Inundation Front (Mumbai-Chennai-Kolkata)"
+        },
+        "loc-400069": {
+          "community_id": 4,
+          "community_name": "Spatial Community 4"
+        },
+        "loc-400050": {
+          "community_id": 4,
+          "community_name": "Spatial Community 4"
+        },
+        "loc-400001": {
+          "community_id": 4,
+          "community_name": "Spatial Community 4"
+        },
+        "loc-560038": {
+          "community_id": 5,
+          "community_name": "Spatial Community 5"
+        },
+        "loc-560066": {
+          "community_id": 5,
+          "community_name": "Spatial Community 5"
+        },
+        "loc-560001": {
+          "community_id": 5,
+          "community_name": "Spatial Community 5"
+        },
+        "loc-600001": {
+          "community_id": 6,
+          "community_name": "Spatial Community 6"
+        },
+        "loc-600004": {
+          "community_id": 6,
+          "community_name": "Spatial Community 6"
+        },
+        "loc-700001": {
+          "community_id": 7,
+          "community_name": "Spatial Community 7"
+        },
+        "loc-700091": {
+          "community_id": 7,
+          "community_name": "Spatial Community 7"
+        }
+      }
+    },
+    "block_probability_matrix": {
+      "labels": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "network_metrics": {
+      "density": 0.1799,
+      "avg_degree": 4.86,
+      "is_connected": false,
+      "num_connected_components": 8
+    }
+  },
+  "shap": {
+    "global_feature_importance": [
+      {
+        "feature": "groundwater_decline_pct",
+        "label": "Groundwater Decline Pct",
+        "xgb_shap_importance": 18.608,
+        "rf_shap_importance": 4.1441,
+        "lr_shap_importance": 1.1712,
+        "combined_rank_score": 10.0583
+      },
+      {
+        "feature": "flood_events_5yr",
+        "label": "Flood Events 5Yr",
+        "xgb_shap_importance": 2.5385,
+        "rf_shap_importance": 4.1558,
+        "lr_shap_importance": 1.3095,
+        "combined_rank_score": 2.8587
+      },
+      {
+        "feature": "heavy_rain_days_yr",
+        "label": "Heavy Rain Days Yr",
+        "xgb_shap_importance": 1.569,
+        "rf_shap_importance": 4.5028,
+        "lr_shap_importance": 1.2536,
+        "combined_rank_score": 2.5328
+      },
+      {
+        "feature": "groundwater_level_m",
+        "label": "Groundwater Level M",
+        "xgb_shap_importance": 2.0195,
+        "rf_shap_importance": 2.7722,
+        "lr_shap_importance": 1.2829,
+        "combined_rank_score": 2.1356
+      },
+      {
+        "feature": "extreme_heat_days_yr",
+        "label": "Extreme Heat Days Yr",
+        "xgb_shap_importance": 0.9155,
+        "rf_shap_importance": 3.4574,
+        "lr_shap_importance": 1.2637,
+        "combined_rank_score": 1.8748
+      },
+      {
+        "feature": "distance_to_water_km",
+        "label": "Distance To Water Km",
+        "xgb_shap_importance": 1.3809,
+        "rf_shap_importance": 2.2319,
+        "lr_shap_importance": 1.301,
+        "combined_rank_score": 1.6628
+      },
+      {
+        "feature": "elevation_m",
+        "label": "Elevation M",
+        "xgb_shap_importance": 0.6509,
+        "rf_shap_importance": 1.7924,
+        "lr_shap_importance": 0.7109,
+        "combined_rank_score": 1.0624
+      },
+      {
+        "feature": "annual_rainfall_mm",
+        "label": "Annual Rainfall Mm",
+        "xgb_shap_importance": 0.9311,
+        "rf_shap_importance": 0.5786,
+        "lr_shap_importance": 0.7823,
+        "combined_rank_score": 0.778
+      },
+      {
+        "feature": "ndvi",
+        "label": "Ndvi",
+        "xgb_shap_importance": 0.3571,
+        "rf_shap_importance": 1.0296,
+        "lr_shap_importance": 1.221,
+        "combined_rank_score": 0.7652
+      },
+      {
+        "feature": "urban_density",
+        "label": "Urban Density",
+        "xgb_shap_importance": 0.4331,
+        "rf_shap_importance": 0.8606,
+        "lr_shap_importance": 1.3143,
+        "combined_rank_score": 0.759
+      },
+      {
+        "feature": "lst_c",
+        "label": "Lst C",
+        "xgb_shap_importance": 0.3913,
+        "rf_shap_importance": 0.9432,
+        "lr_shap_importance": 1.1937,
+        "combined_rank_score": 0.7449
+      },
+      {
+        "feature": "avg_temperature_c",
+        "label": "Avg Temperature C",
+        "xgb_shap_importance": 0.5024,
+        "rf_shap_importance": 0.7277,
+        "lr_shap_importance": 0.8967,
+        "combined_rank_score": 0.6601
+      },
+      {
+        "feature": "slope_deg",
+        "label": "Slope Deg",
+        "xgb_shap_importance": 0.1847,
+        "rf_shap_importance": 0.0528,
+        "lr_shap_importance": 0.1349,
+        "combined_rank_score": 0.1286
+      }
+    ],
+    "xgb_expected_value": 49.16,
+    "rf_expected_value": 49.16,
+    "dependence_rainfall": [
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.875
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.888
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.817
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.833
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.686
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.749
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.888
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.668
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.723
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.651
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.684
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.721
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.746
+      },
+      {
+        "feature_val": 319.1,
+        "shap_val": -1.881
+      },
+      {
+        "feature_val": 408.9,
+        "shap_val": 0.008
+      },
+      {
+        "feature_val": 409.1,
+        "shap_val": 0.019
+      },
+      {
+        "feature_val": 420.4,
+        "shap_val": 0.034
+      },
+      {
+        "feature_val": 422.7,
+        "shap_val": -0.025
+      },
+      {
+        "feature_val": 423.2,
+        "shap_val": 0.103
+      },
+      {
+        "feature_val": 438.9,
+        "shap_val": 0.047
+      },
+      {
+        "feature_val": 457.9,
+        "shap_val": 0.027
+      },
+      {
+        "feature_val": 458.0,
+        "shap_val": 0.128
+      },
+      {
+        "feature_val": 463.8,
+        "shap_val": 0.054
+      },
+      {
+        "feature_val": 476.0,
+        "shap_val": -0.033
+      },
+      {
+        "feature_val": 505.7,
+        "shap_val": 0.047
+      },
+      {
+        "feature_val": 511.8,
+        "shap_val": 0.018
+      },
+      {
+        "feature_val": 533.5,
+        "shap_val": -0.063
+      },
+      {
+        "feature_val": 534.3,
+        "shap_val": -0.03
+      },
+      {
+        "feature_val": 555.5,
+        "shap_val": -0.001
+      },
+      {
+        "feature_val": 575.4,
+        "shap_val": 0.03
+      },
+      {
+        "feature_val": 583.2,
+        "shap_val": -0.058
+      },
+      {
+        "feature_val": 596.5,
+        "shap_val": -0.459
+      },
+      {
+        "feature_val": 605.2,
+        "shap_val": -1.042
+      },
+      {
+        "feature_val": 618.1,
+        "shap_val": -1.111
+      },
+      {
+        "feature_val": 668.0,
+        "shap_val": -1.183
+      },
+      {
+        "feature_val": 671.0,
+        "shap_val": -1.19
+      },
+      {
+        "feature_val": 671.3,
+        "shap_val": -1.156
+      },
+      {
+        "feature_val": 690.3,
+        "shap_val": -1.217
+      },
+      {
+        "feature_val": 697.8,
+        "shap_val": -1.14
+      },
+      {
+        "feature_val": 717.5,
+        "shap_val": -0.975
+      },
+      {
+        "feature_val": 741.5,
+        "shap_val": -1.208
+      },
+      {
+        "feature_val": 772.0,
+        "shap_val": -1.147
+      },
+      {
+        "feature_val": 772.1,
+        "shap_val": -0.992
+      },
+      {
+        "feature_val": 773.5,
+        "shap_val": -0.99
+      },
+      {
+        "feature_val": 776.4,
+        "shap_val": -0.871
+      },
+      {
+        "feature_val": 780.8,
+        "shap_val": -1.091
+      },
+      {
+        "feature_val": 785.0,
+        "shap_val": -1.1
+      },
+      {
+        "feature_val": 788.2,
+        "shap_val": -1.141
+      },
+      {
+        "feature_val": 835.8,
+        "shap_val": -0.396
+      },
+      {
+        "feature_val": 838.7,
+        "shap_val": -0.529
+      },
+      {
+        "feature_val": 846.0,
+        "shap_val": -0.619
+      },
+      {
+        "feature_val": 849.3,
+        "shap_val": -0.3
+      },
+      {
+        "feature_val": 863.9,
+        "shap_val": -0.461
+      },
+      {
+        "feature_val": 872.4,
+        "shap_val": -0.579
+      },
+      {
+        "feature_val": 895.0,
+        "shap_val": -0.433
+      },
+      {
+        "feature_val": 919.3,
+        "shap_val": -0.243
+      },
+      {
+        "feature_val": 953.3,
+        "shap_val": -0.294
+      },
+      {
+        "feature_val": 968.9,
+        "shap_val": -0.281
+      },
+      {
+        "feature_val": 973.1,
+        "shap_val": -0.341
+      },
+      {
+        "feature_val": 974.8,
+        "shap_val": -0.37
+      },
+      {
+        "feature_val": 986.9,
+        "shap_val": -0.399
+      },
+      {
+        "feature_val": 996.4,
+        "shap_val": -0.502
+      },
+      {
+        "feature_val": 1025.4,
+        "shap_val": -0.951
+      },
+      {
+        "feature_val": 1030.2,
+        "shap_val": -1.135
+      },
+      {
+        "feature_val": 1133.2,
+        "shap_val": -1.07
+      },
+      {
+        "feature_val": 1148.0,
+        "shap_val": -2.344
+      },
+      {
+        "feature_val": 1163.0,
+        "shap_val": -1.08
+      },
+      {
+        "feature_val": 1177.8,
+        "shap_val": -2.513
+      },
+      {
+        "feature_val": 1188.8,
+        "shap_val": -1.086
+      },
+      {
+        "feature_val": 1190.6,
+        "shap_val": -2.164
+      },
+      {
+        "feature_val": 1206.6,
+        "shap_val": -0.966
+      },
+      {
+        "feature_val": 1217.8,
+        "shap_val": -1.04
+      },
+      {
+        "feature_val": 1231.7,
+        "shap_val": -1.266
+      },
+      {
+        "feature_val": 1319.0,
+        "shap_val": -0.643
+      },
+      {
+        "feature_val": 1325.9,
+        "shap_val": -0.82
+      },
+      {
+        "feature_val": 1326.3,
+        "shap_val": -0.56
+      },
+      {
+        "feature_val": 1362.3,
+        "shap_val": -0.642
+      },
+      {
+        "feature_val": 1363.3,
+        "shap_val": -0.803
+      },
+      {
+        "feature_val": 1412.6,
+        "shap_val": -0.606
+      },
+      {
+        "feature_val": 1441.0,
+        "shap_val": -0.73
+      },
+      {
+        "feature_val": 1464.8,
+        "shap_val": -0.668
+      },
+      {
+        "feature_val": 1533.0,
+        "shap_val": -0.498
+      },
+      {
+        "feature_val": 1661.2,
+        "shap_val": -0.47
+      },
+      {
+        "feature_val": 1841.5,
+        "shap_val": -0.337
+      },
+      {
+        "feature_val": 1862.8,
+        "shap_val": -0.446
+      },
+      {
+        "feature_val": 1863.2,
+        "shap_val": -0.517
+      },
+      {
+        "feature_val": 1914.6,
+        "shap_val": -0.454
+      },
+      {
+        "feature_val": 1974.8,
+        "shap_val": -0.344
+      },
+      {
+        "feature_val": 2007.5,
+        "shap_val": 1.282
+      },
+      {
+        "feature_val": 2025.7,
+        "shap_val": 1.55
+      },
+      {
+        "feature_val": 2083.8,
+        "shap_val": 1.793
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.676
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.721
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.565
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.688
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.683
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.708
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.633
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.695
+      },
+      {
+        "feature_val": 2127.6,
+        "shap_val": 1.664
+      }
+    ],
+    "dependence_groundwater": [
+      {
+        "feature_val": 2.1,
+        "shap_val": -2.723
+      },
+      {
+        "feature_val": 2.2,
+        "shap_val": -2.696
+      },
+      {
+        "feature_val": 2.3,
+        "shap_val": -2.63
+      },
+      {
+        "feature_val": 2.4,
+        "shap_val": -2.843
+      },
+      {
+        "feature_val": 3.1,
+        "shap_val": -2.855
+      },
+      {
+        "feature_val": 3.2,
+        "shap_val": -2.983
+      },
+      {
+        "feature_val": 3.3,
+        "shap_val": -2.739
+      },
+      {
+        "feature_val": 3.4,
+        "shap_val": -2.624
+      },
+      {
+        "feature_val": 3.4,
+        "shap_val": -2.799
+      },
+      {
+        "feature_val": 3.5,
+        "shap_val": -2.624
+      },
+      {
+        "feature_val": 3.5,
+        "shap_val": -2.662
+      },
+      {
+        "feature_val": 3.8,
+        "shap_val": -2.738
+      },
+      {
+        "feature_val": 4.0,
+        "shap_val": -2.612
+      },
+      {
+        "feature_val": 4.1,
+        "shap_val": -2.879
+      },
+      {
+        "feature_val": 4.8,
+        "shap_val": -2.773
+      },
+      {
+        "feature_val": 4.8,
+        "shap_val": -2.695
+      },
+      {
+        "feature_val": 4.9,
+        "shap_val": -2.68
+      },
+      {
+        "feature_val": 4.9,
+        "shap_val": -2.608
+      },
+      {
+        "feature_val": 5.0,
+        "shap_val": -2.837
+      },
+      {
+        "feature_val": 5.1,
+        "shap_val": -2.696
+      },
+      {
+        "feature_val": 5.2,
+        "shap_val": -2.624
+      },
+      {
+        "feature_val": 5.2,
+        "shap_val": -2.774
+      },
+      {
+        "feature_val": 5.3,
+        "shap_val": -2.86
+      },
+      {
+        "feature_val": 5.4,
+        "shap_val": -2.952
+      },
+      {
+        "feature_val": 5.7,
+        "shap_val": -2.693
+      },
+      {
+        "feature_val": 5.8,
+        "shap_val": -2.656
+      },
+      {
+        "feature_val": 6.0,
+        "shap_val": -2.986
+      },
+      {
+        "feature_val": 6.0,
+        "shap_val": -2.813
+      },
+      {
+        "feature_val": 6.2,
+        "shap_val": -2.895
+      },
+      {
+        "feature_val": 6.2,
+        "shap_val": -3.004
+      },
+      {
+        "feature_val": 6.3,
+        "shap_val": -2.833
+      },
+      {
+        "feature_val": 6.7,
+        "shap_val": -2.699
+      },
+      {
+        "feature_val": 6.8,
+        "shap_val": -2.627
+      },
+      {
+        "feature_val": 6.9,
+        "shap_val": -2.662
+      },
+      {
+        "feature_val": 7.0,
+        "shap_val": -2.543
+      },
+      {
+        "feature_val": 8.3,
+        "shap_val": 0.557
+      },
+      {
+        "feature_val": 9.9,
+        "shap_val": 0.94
+      },
+      {
+        "feature_val": 10.0,
+        "shap_val": 0.988
+      },
+      {
+        "feature_val": 10.2,
+        "shap_val": 0.879
+      },
+      {
+        "feature_val": 10.3,
+        "shap_val": 0.888
+      },
+      {
+        "feature_val": 10.4,
+        "shap_val": 0.912
+      },
+      {
+        "feature_val": 10.7,
+        "shap_val": 0.857
+      },
+      {
+        "feature_val": 11.0,
+        "shap_val": 0.897
+      },
+      {
+        "feature_val": 11.2,
+        "shap_val": 0.726
+      },
+      {
+        "feature_val": 11.4,
+        "shap_val": 1.004
+      },
+      {
+        "feature_val": 11.6,
+        "shap_val": 0.895
+      },
+      {
+        "feature_val": 11.9,
+        "shap_val": 0.669
+      },
+      {
+        "feature_val": 12.6,
+        "shap_val": 0.706
+      },
+      {
+        "feature_val": 12.9,
+        "shap_val": 0.785
+      },
+      {
+        "feature_val": 13.4,
+        "shap_val": 0.742
+      },
+      {
+        "feature_val": 14.0,
+        "shap_val": 0.853
+      },
+      {
+        "feature_val": 14.1,
+        "shap_val": 0.997
+      },
+      {
+        "feature_val": 14.6,
+        "shap_val": 0.705
+      },
+      {
+        "feature_val": 15.8,
+        "shap_val": -1.141
+      },
+      {
+        "feature_val": 15.8,
+        "shap_val": -1.311
+      },
+      {
+        "feature_val": 16.3,
+        "shap_val": -1.181
+      },
+      {
+        "feature_val": 16.7,
+        "shap_val": -1.147
+      },
+      {
+        "feature_val": 16.8,
+        "shap_val": -1.086
+      },
+      {
+        "feature_val": 17.5,
+        "shap_val": -1.404
+      },
+      {
+        "feature_val": 17.7,
+        "shap_val": -0.927
+      },
+      {
+        "feature_val": 18.2,
+        "shap_val": -1.01
+      },
+      {
+        "feature_val": 18.2,
+        "shap_val": -0.807
+      },
+      {
+        "feature_val": 19.1,
+        "shap_val": -1.229
+      },
+      {
+        "feature_val": 19.5,
+        "shap_val": -0.971
+      },
+      {
+        "feature_val": 20.6,
+        "shap_val": -1.502
+      },
+      {
+        "feature_val": 21.6,
+        "shap_val": -1.59
+      },
+      {
+        "feature_val": 22.5,
+        "shap_val": -1.634
+      },
+      {
+        "feature_val": 22.7,
+        "shap_val": -1.207
+      },
+      {
+        "feature_val": 22.9,
+        "shap_val": -1.424
+      },
+      {
+        "feature_val": 23.1,
+        "shap_val": -0.9
+      },
+      {
+        "feature_val": 23.6,
+        "shap_val": -1.269
+      },
+      {
+        "feature_val": 24.0,
+        "shap_val": -0.971
+      },
+      {
+        "feature_val": 24.1,
+        "shap_val": -0.975
+      },
+      {
+        "feature_val": 26.6,
+        "shap_val": 1.034
+      },
+      {
+        "feature_val": 26.9,
+        "shap_val": 1.046
+      },
+      {
+        "feature_val": 27.1,
+        "shap_val": 1.592
+      },
+      {
+        "feature_val": 27.3,
+        "shap_val": 1.598
+      },
+      {
+        "feature_val": 27.4,
+        "shap_val": 0.621
+      },
+      {
+        "feature_val": 27.4,
+        "shap_val": 0.974
+      },
+      {
+        "feature_val": 28.5,
+        "shap_val": 2.841
+      },
+      {
+        "feature_val": 28.5,
+        "shap_val": 2.844
+      },
+      {
+        "feature_val": 33.1,
+        "shap_val": 2.905
+      },
+      {
+        "feature_val": 33.4,
+        "shap_val": 2.785
+      },
+      {
+        "feature_val": 33.8,
+        "shap_val": 3.633
+      },
+      {
+        "feature_val": 33.9,
+        "shap_val": 2.884
+      },
+      {
+        "feature_val": 34.7,
+        "shap_val": 2.844
+      },
+      {
+        "feature_val": 36.5,
+        "shap_val": 2.898
+      },
+      {
+        "feature_val": 37.0,
+        "shap_val": 2.891
+      },
+      {
+        "feature_val": 39.6,
+        "shap_val": 2.82
+      },
+      {
+        "feature_val": 39.7,
+        "shap_val": 2.622
+      },
+      {
+        "feature_val": 39.8,
+        "shap_val": 2.783
+      },
+      {
+        "feature_val": 40.1,
+        "shap_val": 2.815
+      },
+      {
+        "feature_val": 40.3,
+        "shap_val": 2.912
+      },
+      {
+        "feature_val": 40.3,
+        "shap_val": 2.771
+      },
+      {
+        "feature_val": 40.6,
+        "shap_val": 2.814
+      },
+      {
+        "feature_val": 41.0,
+        "shap_val": 2.898
+      },
+      {
+        "feature_val": 41.3,
+        "shap_val": 2.761
+      },
+      {
+        "feature_val": 44.1,
+        "shap_val": 2.774
+      },
+      {
+        "feature_val": 44.4,
+        "shap_val": 2.774
+      },
+      {
+        "feature_val": 44.8,
+        "shap_val": 2.814
+      }
+    ]
+  },
+  "ablation_study": [
+    {
+      "experiment": "Experiment A (Baseline)",
+      "feature_count": 13,
+      "xgb_mae": 0.651,
+      "xgb_rmse": 1.154,
+      "xgb_r2": 0.9982,
+      "rf_mae": 1.073,
+      "rf_rmse": 1.58,
+      "rf_r2": 0.9965,
+      "lr_accuracy": 98.6,
+      "lr_f1_macro": 0.9859
+    },
+    {
+      "experiment": "Experiment B (+ K-Means Cluster)",
+      "feature_count": 14,
+      "xgb_mae": 0.657,
+      "xgb_rmse": 1.154,
+      "xgb_r2": 0.9982,
+      "rf_mae": 1.073,
+      "rf_rmse": 1.581,
+      "rf_r2": 0.9965,
+      "lr_accuracy": 98.6,
+      "lr_f1_macro": 0.9859
+    },
+    {
+      "experiment": "Experiment C (+ SBM Community)",
+      "feature_count": 14,
+      "xgb_mae": 0.658,
+      "xgb_rmse": 1.166,
+      "xgb_r2": 0.9981,
+      "rf_mae": 1.074,
+      "rf_rmse": 1.587,
+      "rf_r2": 0.9965,
+      "lr_accuracy": 98.6,
+      "lr_f1_macro": 0.9859
+    },
+    {
+      "experiment": "Experiment D (+ K-Means & SBM)",
+      "feature_count": 15,
+      "xgb_mae": 0.66,
+      "xgb_rmse": 1.158,
+      "xgb_r2": 0.9981,
+      "rf_mae": 1.072,
+      "rf_rmse": 1.576,
+      "rf_r2": 0.9966,
+      "lr_accuracy": 98.6,
+      "lr_f1_macro": 0.9859
+    }
+  ]
+}
