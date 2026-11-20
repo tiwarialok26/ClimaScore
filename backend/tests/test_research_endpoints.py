@@ -43,7 +43,9 @@ def test_sbm_endpoint():
     assert "block_probability_matrix" in data
     assert data["communities"]["total_nodes"] == 28
     assert data["communities"]["total_edges"] > 0
-    assert len(data["block_probability_matrix"]) == data["communities"]["num_communities"]
+    bpm = data["block_probability_matrix"]
+    matrix = bpm["matrix"] if isinstance(bpm, dict) else bpm
+    assert len(matrix) == data["communities"]["num_communities"]
 
 
 def test_shap_global_endpoint():

@@ -318,6 +318,56 @@ async def get_ablation():
     return {"experiments": engine.ablation_results}
 
 
+@app.get("/api/ml/models")
+@app.get("/ml/models")
+async def get_registered_models():
+    """Get complete model registry, active production champions, and evaluation metrics."""
+    try:
+        from .ml.model_registry import get_model_registry
+        reg = get_model_registry()
+        return reg.get_summary()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Model registry error: {e}")
+
+
+@app.post("/api/ml/forecast/lstm")
+@app.post("/ml/forecast/lstm")
+async def forecast_climate_lstm(payload: dict):
+    """
+    Generate sequential multi-variate climate forecasts (Rainfall, Temperature, Groundwater)
+    using trained Recurrent Deep Learning (LSTM) network.
+    Accepts latitude and longitude, or explicit 'trends' dictionary.
+    """
+    try:
+        if "trends" in payload:
+            from .ml.ml_engine import get_ml_engine
+            ml = get_ml_engine()
+            return ml.forecast_climate_trends(payload["trends"], steps=payload.get("steps", 3))
+
+        lat = payload.get("latitude", 26.4499)
+        lon = payload.get("longitude", 80.3319)
+        return climate_service.forecast_location_lstm(lat, lon)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"LSTM forecasting error: {e}")
+
+
+@app.get("/api/ml/compare-scoring")
+@app.get("/ml/compare-scoring")
+async def compare_scoring_benchmark(
+    lat: float = Query(default=26.4499),
+    lon: float = Query(default=80.3319),
+    location_name: Optional[str] = Query(default=None)
+):
+    """
+    Compare Old Physical Scoring Pipeline vs. New Hybrid Physics-ML Fused Pipeline
+    on test locations, showing exact sub-dimension deltas and scientific justifications.
+    """
+    try:
+        return climate_service.compare_scoring_pipelines(lat, lon, location_name)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Scoring comparison error: {e}")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)

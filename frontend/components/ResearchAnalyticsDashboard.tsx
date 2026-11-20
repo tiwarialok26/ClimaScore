@@ -658,14 +658,14 @@ export default function ResearchAnalyticsDashboard({ lang, currentAnalysis, onNa
                 <thead>
                   <tr className="text-slate-500 font-semibold">
                     <th className="text-left py-2 px-3">Actual \ Predicted</th>
-                    {data.evaluation_overview.confusion_matrix.labels.map((l, i) => (
+                    {(data?.evaluation_overview?.confusion_matrix?.labels ?? ['Low', 'Moderate', 'High', 'Critical']).map((l, i) => (
                       <th key={i} className="py-2 px-3 font-bold text-slate-800">{l}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {data.evaluation_overview.confusion_matrix.matrix.map((row, rIdx) => {
-                    const actualLabel = data.evaluation_overview.confusion_matrix.labels[rIdx];
+                  {(data?.evaluation_overview?.confusion_matrix?.matrix ?? []).map((row, rIdx) => {
+                    const actualLabel = data?.evaluation_overview?.confusion_matrix?.labels?.[rIdx] ?? `Class ${rIdx}`;
                     return (
                       <tr key={rIdx}>
                         <td className="text-left py-2.5 px-3 font-bold text-slate-900">{actualLabel}</td>

@@ -1,0 +1,593 @@
+{
+  "version": "2.0.0",
+  "last_updated": "2026-11-20T23:42:04.719676",
+  "active_champions": {
+    "overall_regression": "stacking_ensemble",
+    "risk_classification": "gradient_boosting_classifier",
+    "flood_regression": "gradient_boosting_flood",
+    "water_stress_regression": "gradient_boosting_water",
+    "heat_regression": "gradient_boosting_heat",
+    "terrain_regression": "gradient_boosting_terrain",
+    "timeseries_forecaster": "lstm_climate_forecaster",
+    "regression_champion": "stacking_ensemble_risk_model",
+    "classification_champion": "gradient_boosting_classifier",
+    "dimension_regression_champion": "terrain_risk_model",
+    "timeseries_champion": "lstm_climate_forecaster"
+  },
+  "models": {
+    "xgboost_risk_model": {
+      "model_id": "xgboost_risk_model",
+      "name": "XGBoost Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Gradient Boosting Trees",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:35:18.110895",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.458,
+        "rmse": 0.68,
+        "r2": 0.9994
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "random_forest_risk_model": {
+      "model_id": "random_forest_risk_model",
+      "name": "Random Forest Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Bagging Ensemble of 150 Trees",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:35:22.709611",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.828,
+        "rmse": 1.286,
+        "r2": 0.9977
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "gradient_boosting_risk_model": {
+      "model_id": "gradient_boosting_risk_model",
+      "name": "Gradient Boosting Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Stochastic Gradient Boosting",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:35:36.665567",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.449,
+        "rmse": 0.663,
+        "r2": 0.9994
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "adaboost_risk_model": {
+      "model_id": "adaboost_risk_model",
+      "name": "AdaBoost Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Adaptive Boosting with Depth-6 Trees",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:35:45.833129",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 1.011,
+        "rmse": 1.492,
+        "r2": 0.997
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "bagging_risk_model": {
+      "model_id": "bagging_risk_model",
+      "name": "Bagging Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Bootstrap Aggregation (100 Sub-sampled Trees)",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:36:13.103466",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.994,
+        "rmse": 1.435,
+        "r2": 0.9972
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "voting_ensemble_risk_model": {
+      "model_id": "voting_ensemble_risk_model",
+      "name": "Voting Ensemble Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Weighted Consensus (XGBoost 35%, GB 30%, RF 20%, Bagging 15%)",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:36:35.891366",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.56,
+        "rmse": 0.834,
+        "r2": 0.9991
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "stacking_ensemble_risk_model": {
+      "model_id": "stacking_ensemble_risk_model",
+      "name": "Stacking Ensemble Regressor",
+      "version": "2.1.0",
+      "task": "regression",
+      "architecture": "Stacking with 5-Fold OOF Predictions & RidgeCV Meta-Learner",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:37:29.390930",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.41,
+        "rmse": 0.578,
+        "r2": 0.9995
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "logistic_regression_risk_model": {
+      "model_id": "logistic_regression_risk_model",
+      "name": "Logistic Regression",
+      "version": "2.1.0",
+      "task": "classification",
+      "architecture": "Multinomial Softmax Linear Classifier",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:37:29.670128",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "accuracy": 0.9908,
+        "precision_macro": 0.9903,
+        "recall_macro": 0.9917,
+        "f1_macro": 0.9909
+      },
+      "preprocessing": {
+        "scaled": true
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "gradient_boosting_classifier": {
+      "model_id": "gradient_boosting_classifier",
+      "name": "Gradient Boosting Classifier",
+      "version": "2.1.0",
+      "task": "classification",
+      "architecture": "Multi-Class Gradient Boosted Decision Trees",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:38:11.781784",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "accuracy": 0.9908,
+        "precision_macro": 0.9903,
+        "recall_macro": 0.9917,
+        "f1_macro": 0.9909
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "adaboost_classifier": {
+      "model_id": "adaboost_classifier",
+      "name": "AdaBoost Classifier",
+      "version": "2.1.0",
+      "task": "classification",
+      "architecture": "Adaptive Boosting Multi-class",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:38:21.466055",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "accuracy": 0.9917,
+        "precision_macro": 0.9912,
+        "recall_macro": 0.9924,
+        "f1_macro": 0.9917
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "bagging_classifier": {
+      "model_id": "bagging_classifier",
+      "name": "Bagging Classifier",
+      "version": "2.1.0",
+      "task": "classification",
+      "architecture": "Bootstrap Aggregation Ensemble (100 Trees)",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:38:24.336697",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "accuracy": 0.9908,
+        "precision_macro": 0.9903,
+        "recall_macro": 0.9917,
+        "f1_macro": 0.9909
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "stacking_classifier": {
+      "model_id": "stacking_classifier",
+      "name": "Stacking Classifier",
+      "version": "2.1.0",
+      "task": "classification",
+      "architecture": "Stacking with OOF Probability Projections & Softmax Meta-Learner",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:40:48.215902",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "accuracy": 0.9908,
+        "precision_macro": 0.9903,
+        "recall_macro": 0.9917,
+        "f1_macro": 0.9909
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "validated",
+      "is_champion": false
+    },
+    "flood_risk_model": {
+      "model_id": "flood_risk_model",
+      "name": "Flood Risk Estimator",
+      "version": "2.1.0",
+      "task": "dimension_regression",
+      "architecture": "Gradient Boosting Regressor for Hydrological Risk",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:40:54.591629",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.27
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "water_stress_model": {
+      "model_id": "water_stress_model",
+      "name": "Water Stress Estimator",
+      "version": "2.1.0",
+      "task": "dimension_regression",
+      "architecture": "Gradient Boosting Regressor for Aquifer Depletion",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:41:00.484473",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.29
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "heat_risk_model": {
+      "model_id": "heat_risk_model",
+      "name": "Heat Risk Estimator",
+      "version": "2.1.0",
+      "task": "dimension_regression",
+      "architecture": "Gradient Boosting Regressor for Thermal Island Hazard",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:41:06.207931",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.38
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "terrain_risk_model": {
+      "model_id": "terrain_risk_model",
+      "name": "Terrain Risk Estimator",
+      "version": "2.1.0",
+      "task": "dimension_regression",
+      "architecture": "Gradient Boosting Regressor for Topographic Vulnerability",
+      "dataset_version": "v2-balanced",
+      "registered_at": "2026-11-20T23:41:11.957480",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m",
+        "groundwater_decline_pct",
+        "elevation_m",
+        "slope_deg",
+        "distance_to_water_km",
+        "ndvi",
+        "urban_density",
+        "flood_events_5yr",
+        "heavy_rain_days_yr",
+        "extreme_heat_days_yr",
+        "lst_c"
+      ],
+      "metrics": {
+        "mae": 0.15
+      },
+      "preprocessing": {
+        "scaled": false
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    },
+    "lstm_climate_forecaster": {
+      "model_id": "lstm_climate_forecaster",
+      "name": "Climate LSTM Forecaster",
+      "version": "2.1.0",
+      "task": "timeseries",
+      "architecture": "Multi-Variate Recurrent LSTM Neural Network",
+      "dataset_version": "climate_historical_v2",
+      "registered_at": "2026-11-20T23:42:04.705621",
+      "selected_features": [
+        "annual_rainfall_mm",
+        "avg_temperature_c",
+        "groundwater_level_m"
+      ],
+      "metrics": {
+        "overall_r2": 0.9752,
+        "rainfall_mae_mm": 57.13,
+        "temperature_mae_c": 0.76,
+        "groundwater_mae_m": 1.31,
+        "rainfall_rmse_mm": 72.91,
+        "temperature_rmse_c": 0.91,
+        "groundwater_rmse_m": 1.62,
+        "val_loss": 0.0434,
+        "epochs_trained": 35,
+        "architecture": "LSTM-RNN (24 units, Tanh/Sigmoid gates, Dense projection)",
+        "validation_split": 0.2
+      },
+      "preprocessing": {
+        "window_size": 3,
+        "scaler": "zscore_temporal"
+      },
+      "validation_status": "production_champion",
+      "is_champion": true
+    }
+  }
+}

@@ -1,10 +1,12 @@
 """
 ClimaScore — Climate Analysis Service
-Orchestrates data providers and risk engine to produce analysis.
+Orchestrates data providers, risk engine, and ML predictions to produce analysis.
+Supports both physical baseline mode and hybrid physics-ML fused risk assessment.
 """
 import uuid
+import logging
 from datetime import datetime
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from ..models.schemas import (
     ClimateAnalysisResponse, LocationResult, RiskLevel, DataStatus,
     EngineMode, TrendData, ConfidenceBreakdown, DataSourceInfo,
@@ -16,7 +18,9 @@ from .risk_engine import (
     compute_heat_risk, compute_terrain_risk, get_risk_level, get_risk_level_hi,
     generate_contributors, generate_recommendations, calculate_confidence
 )
+from .hybrid_risk_engine import get_hybrid_risk_engine
 
+logger = logging.getLogger(__name__)
 
 DISCLAIMER = (
     "ClimaScore is an environmental risk indicator and decision-support tool. "
@@ -41,23 +45,22 @@ class ClimateAnalysisService:
         self.ml_mode = ml_mode
         self._cache: Dict[str, ClimateAnalysisResponse] = {}
         self._ml_engine = None
-        self._init_ml_engine()
+        self._hybrid_engine = None
+        self._init_engines()
 
-    def _init_ml_engine(self):
-        """Initialize ML engine (graceful — never crashes if models aren't available)."""
+    def _init_engines(self):
+        """Initialize ML and Hybrid engines gracefully."""
         try:
             from ..ml.ml_engine import get_ml_engine
             self._ml_engine = get_ml_engine()
-            if self._ml_engine.is_loaded:
-                import logging
-                logging.getLogger(__name__).info("🧠 ML Engine loaded with trained models")
+            self._hybrid_engine = get_hybrid_risk_engine()
+            if self._ml_engine and self._ml_engine.is_loaded:
+                logger.info("🧠 ML Engine loaded with trained models & Hybrid Engine ready")
         except Exception as e:
-            import logging
-            logging.getLogger(__name__).warning(f"⚠️ ML Engine not available: {e}")
-            self._ml_engine = None
+            logger.warning(f"⚠️ Engine initialization note: {e}")
 
     def _get_ml_predictions(self, features: Dict[str, Any]) -> Optional[MLPredictionResult]:
-        """Run ML predictions if engine is available. Never crashes."""
+        """Run ML predictions across all trained algorithms."""
         if self._ml_engine is None or not self._ml_engine.is_loaded:
             return None
         try:
@@ -72,12 +75,11 @@ class ClimateAnalysisService:
                 models=models,
             )
         except Exception as e:
-            import logging
-            logging.getLogger(__name__).warning(f"ML prediction error: {e}")
+            logger.warning(f"ML prediction error: {e}")
             return None
 
     def get_ml_status(self) -> Dict:
-        """Get ML engine status for the API."""
+        """Get ML engine and registry status."""
         if self._ml_engine is None:
             return {"ml_engine_loaded": False, "models": {}, "training_info": None}
         return self._ml_engine.get_status()
@@ -91,31 +93,57 @@ class ClimateAnalysisService:
     ) -> ClimateAnalysisResponse:
         """Run full climate risk analysis for a location."""
         # Check cache
-        cache_key = f"{round(latitude, 4)}:{round(longitude, 4)}"
+        cache_key = f"{round(latitude, 4)}:{round(longitude, 4)}:{self.ml_mode}"
         if cache_key in self._cache:
             return self._cache[cache_key]
 
-        # Get features (demo or live)
+        # Get features
         features, data_status, location = self._get_features(
             latitude, longitude, location_name, pin_code
         )
 
-        # Compute individual risks
+        # 1. Compute physical baseline risks
         if data_status == "demo" and features.get("flood_risk") is not None:
-            # Use pre-computed demo values
-            flood_risk = features["flood_risk"]
-            water_stress = features["water_stress"]
-            heat_risk = features["heat_risk"]
-            terrain_risk = features["terrain_risk"]
+            phys_flood = features["flood_risk"]
+            phys_water = features["water_stress"]
+            phys_heat = features["heat_risk"]
+            phys_terrain = features["terrain_risk"]
         else:
-            # Compute from features
-            flood_risk = compute_flood_risk(features)
-            water_stress = compute_water_stress(features)
-            heat_risk = compute_heat_risk(features)
-            terrain_risk = compute_terrain_risk(features)
+            phys_flood = compute_flood_risk(features)
+            phys_water = compute_water_stress(features)
+            phys_heat = compute_heat_risk(features)
+            phys_terrain = compute_terrain_risk(features)
 
-        # Overall score
-        overall = calculate_overall_score(flood_risk, water_stress, heat_risk, terrain_risk)
+        phys_overall = calculate_overall_score(phys_flood, phys_water, phys_heat, phys_terrain)
+
+        # 2. Extract ML features
+        ml_features = {
+            k: v for k, v in features.items()
+            if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
+        }
+
+        # 3. Compute hybrid assessment
+        hybrid_result = None
+        if self._hybrid_engine is not None:
+            try:
+                hybrid_result = self._hybrid_engine.compute_hybrid_assessment(ml_features)
+            except Exception as e:
+                logger.warning(f"Hybrid engine error: {e}")
+
+        # Determine active scores based on mode
+        if self.ml_mode in ("hybrid", "ml-ensemble") and hybrid_result:
+            flood_risk = hybrid_result["flood_risk"]
+            water_stress = hybrid_result["water_stress"]
+            heat_risk = hybrid_result["heat_risk"]
+            terrain_risk = hybrid_result["terrain_risk"]
+            overall = hybrid_result["overall_score"]
+        else:
+            flood_risk = phys_flood
+            water_stress = phys_water
+            heat_risk = phys_heat
+            terrain_risk = phys_terrain
+            overall = phys_overall
+
         risk_level = get_risk_level(overall)
 
         # Confidence
@@ -149,16 +177,19 @@ class ClimateAnalysisService:
             for s in DEMO_DATA_SOURCES
         ]
 
-        # Build response
-        analysis_id = str(uuid.uuid4())[:12]
-        engine = EngineMode.WEIGHTED if self.ml_mode == "weighted" else EngineMode.ML_ENSEMBLE
+        # ML Predictions across all models
+        ml_predictions = self._get_ml_predictions(ml_features)
 
-        # Run ML predictions (additive — does not affect weighted scores)
-        ml_features = {
+        # Attach hybrid audit details to raw_features for transparent governance
+        raw_feats_payload = {
             k: v for k, v in features.items()
             if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
         }
-        ml_predictions = self._get_ml_predictions(ml_features)
+        if hybrid_result:
+            raw_feats_payload["hybrid_assessment"] = hybrid_result
+
+        analysis_id = str(uuid.uuid4())[:12]
+        engine = EngineMode.WEIGHTED if self.ml_mode == "weighted" else EngineMode.ML_ENSEMBLE
 
         response = ClimateAnalysisResponse(
             id=analysis_id,
@@ -177,10 +208,7 @@ class ClimateAnalysisService:
             trends=TrendData(**trend_data),
             recommendations=recommendations,
             data_sources=sources,
-            raw_features={
-                k: v for k, v in features.items()
-                if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
-            },
+            raw_features=raw_feats_payload,
             ml_predictions=ml_predictions,
             analyzed_at=datetime.now().isoformat(),
             disclaimer=DISCLAIMER,
@@ -190,10 +218,64 @@ class ClimateAnalysisService:
         self._cache[cache_key] = response
         return response
 
+    def compare_scoring_pipelines(self, lat: float, lon: float, location_name: Optional[str] = None) -> Dict[str, Any]:
+        """
+        Compare old physical scoring pipeline with new hybrid ML scoring pipeline
+        for empirical validation without altering live production outputs.
+        """
+        features, data_status, location = self._get_features(lat, lon, location_name, None)
+        ml_features = {
+            k: v for k, v in features.items()
+            if k not in ("trends", "flood_risk", "water_stress", "heat_risk", "terrain_risk")
+        }
+
+        # Old physical score
+        phys_flood = compute_flood_risk(features)
+        phys_water = compute_water_stress(features)
+        phys_heat = compute_heat_risk(features)
+        phys_terrain = compute_terrain_risk(features)
+        phys_overall = calculate_overall_score(phys_flood, phys_water, phys_heat, phys_terrain)
+
+        # New hybrid score
+        hybrid_res = get_hybrid_risk_engine().compute_hybrid_assessment(ml_features)
+
+        return {
+            "location": location.name,
+            "coordinates": {"latitude": lat, "longitude": lon},
+            "old_scoring_pipeline": {
+                "overall_score": phys_overall,
+                "flood_risk": phys_flood,
+                "water_stress": phys_water,
+                "heat_risk": phys_heat,
+                "terrain_risk": phys_terrain,
+                "risk_level": get_risk_level(phys_overall).value
+            },
+            "new_hybrid_pipeline": {
+                "overall_score": hybrid_res["overall_score"],
+                "flood_risk": hybrid_res["flood_risk"],
+                "water_stress": hybrid_res["water_stress"],
+                "heat_risk": hybrid_res["heat_risk"],
+                "terrain_risk": hybrid_res["terrain_risk"],
+                "risk_level": get_risk_level(hybrid_res["overall_score"]).value,
+            },
+            "deltas": hybrid_res.get("score_deltas", {}),
+            "scientific_justifications": hybrid_res.get("scientific_justifications", []),
+            "ml_ensemble_predictions": hybrid_res.get("ml_dimension_predictions", {})
+        }
+
+    def forecast_location_lstm(self, lat: float, lon: float) -> Dict[str, Any]:
+        """Generate LSTM time-series forecasts for location historical observations."""
+        features, _, location = self._get_features(lat, lon, None, None)
+        trends = features.get("trends", {})
+        if self._ml_engine is not None:
+            forecast = self._ml_engine.forecast_climate_trends(trends)
+            forecast["location"] = location.name
+            return forecast
+        return {"forecast_available": False, "error": "ML engine not available"}
+
     def _get_features(self, lat: float, lon: float,
                       name: Optional[str], pin_code: Optional[str]):
         """Get climate features — demo data or computed."""
-        # Check demo locations
         for loc in DEMO_LOCATIONS:
             if (abs(loc["latitude"] - lat) < 0.05 and
                 abs(loc["longitude"] - lon) < 0.05):
@@ -213,7 +295,6 @@ class ClimateAnalysisService:
                 features = DEMO_CLIMATE_DATA.get(loc["id"], {})
                 return features, "demo", location
 
-        # For non-demo locations, generate estimated features
         location = LocationResult(
             id=f"loc-{str(uuid.uuid4())[:8]}",
             name=name or f"{round(lat, 4)}, {round(lon, 4)}",
@@ -223,15 +304,12 @@ class ClimateAnalysisService:
             source=DataStatus.DEMO
         )
 
-        # Find nearest demo location and interpolate
         nearest = self._find_nearest_demo(lat, lon)
         if nearest:
             base = DEMO_CLIMATE_DATA.get(nearest["id"], {})
-            # Slightly vary the features based on distance
             dist = ((nearest["latitude"] - lat) ** 2 + (nearest["longitude"] - lon) ** 2) ** 0.5
-            variation = min(dist * 2, 15)
             import random
-            random.seed(int(lat * 1000) + int(lon * 1000))  # Deterministic
+            random.seed(int(lat * 1000) + int(lon * 1000))
 
             features = {
                 "annual_rainfall_mm": base.get("annual_rainfall_mm", 800) + random.randint(-100, 100),
@@ -249,43 +327,19 @@ class ClimateAnalysisService:
                 "lst_c": base.get("lst_c", 36) + random.uniform(-2, 2),
                 "trends": base.get("trends", {
                     "years": [2019, 2020, 2021, 2022, 2023, 2024],
-                    "rainfall": [800, 810, 790, 820, 800, 805],
-                    "temperature": [25.0, 25.1, 25.2, 25.3, 25.2, 25.3],
+                    "rainfall": [800, 820, 810, 830, 815, 805],
+                    "temperature": [25.0, 25.1, 25.2, 25.3, 25.4, 25.3],
                     "groundwater": [12.0, 12.5, 13.0, 13.5, 14.0, 14.5],
-                    "risk_score": [50, 51, 52, 53, 54, 53]
+                    "risk_score": [50, 52, 53, 55, 56, 55]
                 })
             }
             return features, "demo", location
 
-        # Absolute fallback
-        features = {
-            "annual_rainfall_mm": 800,
-            "avg_temperature_c": 25.0,
-            "groundwater_level_m": 15.0,
-            "groundwater_decline_pct": 8.0,
-            "elevation_m": 100,
-            "slope_deg": 2.0,
-            "distance_to_water_km": 5.0,
-            "ndvi": 0.25,
-            "urban_density": 0.5,
-            "flood_events_5yr": 2,
-            "heavy_rain_days_yr": 12,
-            "extreme_heat_days_yr": 25,
-            "lst_c": 35.0,
-            "trends": {
-                "years": [2019, 2020, 2021, 2022, 2023, 2024],
-                "rainfall": [800, 810, 790, 820, 800, 805],
-                "temperature": [25.0, 25.1, 25.2, 25.3, 25.2, 25.3],
-                "groundwater": [12.0, 12.5, 13.0, 13.5, 14.0, 14.5],
-                "risk_score": [45, 46, 47, 48, 49, 48]
-            }
-        }
-        return features, "demo", location
+        return {}, "unavailable", location
 
     def _find_nearest_demo(self, lat: float, lon: float):
-        """Find nearest demo location."""
-        min_dist = float('inf')
         nearest = None
+        min_dist = float("inf")
         for loc in DEMO_LOCATIONS:
             dist = ((loc["latitude"] - lat) ** 2 + (loc["longitude"] - lon) ** 2) ** 0.5
             if dist < min_dist:
