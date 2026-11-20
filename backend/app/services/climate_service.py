@@ -62,7 +62,7 @@ class ClimateAnalysisService:
     def _get_ml_predictions(self, features: Dict[str, Any]) -> Optional[MLPredictionResult]:
         """Run ML predictions across all trained algorithms."""
         if self._ml_engine is None or not self._ml_engine.is_loaded:
-            return None
+            return None 
         try:
             raw_result = self._ml_engine.predict(features)
             models = {}

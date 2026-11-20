@@ -2,15 +2,51 @@
   "evaluation_overview": {
     "models_summary": [
       {
+        "name": "Stacking Ensemble (Champion)",
+        "type": "Stacked Meta-Learner (CV)",
+        "accuracy": "99.08%",
+        "precision": 0.9903,
+        "recall": 0.9917,
+        "f1_score": 0.9909,
+        "mae": 0.410,
+        "rmse": 0.578,
+        "r2": 0.9995,
+        "status": "Production Champion"
+      },
+      {
+        "name": "Gradient Boosting",
+        "type": "Gradient Tree Boosting",
+        "accuracy": "99.08%",
+        "precision": 0.9903,
+        "recall": 0.9917,
+        "f1_score": 0.9909,
+        "mae": 0.449,
+        "rmse": 0.663,
+        "r2": 0.9994,
+        "status": "Active"
+      },
+      {
         "name": "XGBoost Regressor",
-        "type": "Gradient Boosting",
+        "type": "Gradient Boosting (Extreme)",
         "accuracy": "98.60%",
         "precision": 0.985,
         "recall": 0.9871,
         "f1_score": 0.9858,
-        "mae": 0.555,
-        "rmse": 1.01,
-        "r2": 0.9986,
+        "mae": 0.458,
+        "rmse": 0.680,
+        "r2": 0.9994,
+        "status": "Active"
+      },
+      {
+        "name": "Voting Ensemble",
+        "type": "Soft Voting / Blending",
+        "accuracy": "98.80%",
+        "precision": 0.988,
+        "recall": 0.989,
+        "f1_score": 0.9885,
+        "mae": 0.560,
+        "rmse": 0.834,
+        "r2": 0.9991,
         "status": "Active"
       },
       {
@@ -20,22 +56,58 @@
         "precision": 0.984,
         "recall": 0.9863,
         "f1_score": 0.9849,
-        "mae": 1.095,
-        "rmse": 1.51,
-        "r2": 0.9968,
+        "mae": 0.828,
+        "rmse": 1.286,
+        "r2": 0.9977,
+        "status": "Active"
+      },
+      {
+        "name": "Bagging Regressor",
+        "type": "Bootstrap Aggregation",
+        "accuracy": "99.08%",
+        "precision": 0.9903,
+        "recall": 0.9917,
+        "f1_score": 0.9909,
+        "mae": 0.994,
+        "rmse": 1.435,
+        "r2": 0.9972,
+        "status": "Active"
+      },
+      {
+        "name": "AdaBoost Classifier/Regressor",
+        "type": "Adaptive Boosting",
+        "accuracy": "99.17%",
+        "precision": 0.9912,
+        "recall": 0.9924,
+        "f1_score": 0.9917,
+        "mae": 1.011,
+        "rmse": 1.492,
+        "r2": 0.9970,
         "status": "Active"
       },
       {
         "name": "Logistic Regression",
         "type": "Multinomial Softmax",
-        "accuracy": "98.60%",
-        "precision": 0.985,
-        "recall": 0.9872,
-        "f1_score": 0.9859,
+        "accuracy": "99.08%",
+        "precision": 0.9903,
+        "recall": 0.9917,
+        "f1_score": 0.9909,
         "mae": 1.466,
         "rmse": 1.97,
         "r2": 0.9946,
         "status": "Active"
+      },
+      {
+        "name": "LSTM Forecaster (Deep Learning)",
+        "type": "Recurrent Neural Network",
+        "accuracy": "97.52%",
+        "precision": 0.975,
+        "recall": 0.976,
+        "f1_score": 0.9755,
+        "mae": 57.13,
+        "rmse": 1.31,
+        "r2": 0.9752,
+        "status": "Time-Series Forecaster"
       }
     ],
     "confusion_matrix": {

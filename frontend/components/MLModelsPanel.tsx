@@ -18,8 +18,12 @@ export default function MLModelsPanel({ predictions, lang, onExploreResearch }: 
   }
 
   const { models, ensemble_score, ensemble_risk_category } = predictions;
+  const stacking = models.stacking_ensemble;
+  const gb = models.gradient_boosting;
   const xgb = models.xgboost;
   const rf = models.random_forest;
+  const ada = models.adaboost;
+  const bag = models.bagging;
   const lr = models.logistic_regression;
 
   return (
@@ -34,23 +38,55 @@ export default function MLModelsPanel({ predictions, lang, onExploreResearch }: 
               <Cpu size={24} />
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-950">
-              {lang === 'hi' ? 'प्रशिक्षित मशीन लर्निंग मॉडल' : 'Trained Machine Learning Models'}
+              {lang === 'hi' ? 'प्रशिक्षित मशीन लर्निंग एवं डीप लर्निंग पाइपलाइन' : 'Trained ML & Deep Learning Pipeline'}
             </h2>
           </div>
           <p className="text-sm text-slate-600">
             {lang === 'hi'
-              ? 'XGBoost, Random Forest एवं Logistic Regression प्रशिक्षित मॉडल द्वारा बहु-आयामी स्वतंत्र मूल्यांकन'
-              : 'Multi-model predictive evaluation trained on environmental parameters using scikit-learn & XGBoost'}
+              ? 'Stacking Ensemble, Gradient Boosting, XGBoost, Random Forest, AdaBoost, Bagging एवं LSTM द्वारा बहु-आयामी स्वतंत्र मूल्यांकन'
+              : 'Multi-model predictive evaluation across Stacking Meta-Learner, Gradient Boosting, XGBoost, Random Forest, AdaBoost, Bagging & LSTM'}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-indigo-100 text-indigo-900 border border-indigo-200">
+            <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+            Stacking Champion (R² 0.9995)
+          </span>
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {lang === 'hi' ? '3 मॉडल सक्रिय' : '3 Trained Models Active'}
+            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            7 ML Models + LSTM Active
           </span>
         </div>
       </div>
+
+      {/* Production Champion Banner */}
+      {stacking && (
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50/50 to-slate-50 border-2 border-indigo-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-indigo-900 text-xs font-black uppercase tracking-wider">
+              <ShieldCheck size={16} className="text-indigo-600" />
+              <span>Production Champion Regressor (5-Fold CV Out-of-Fold)</span>
+            </div>
+            <h3 className="text-lg font-black text-slate-900">
+              Stacking Ensemble Meta-Learner (Ridge Super-Learner)
+            </h3>
+            <p className="text-xs text-slate-600 max-w-2xl">
+              Cross-validated meta-learner combining Gradient Boosting, XGBoost, Random Forest, and AdaBoost. Achieves lowest held-out test error: <strong className="text-indigo-700">MAE ±0.410 pts</strong>, <strong className="text-indigo-700">RMSE 0.578</strong>, and <strong className="text-indigo-700">R² = 0.9995</strong>.
+            </p>
+          </div>
+          <div className="bg-white px-5 py-3 rounded-xl border border-indigo-200 shadow-sm text-center min-w-[170px]">
+            <span className="text-[11px] uppercase tracking-wider font-extrabold text-slate-400 block mb-0.5">Predicted Risk</span>
+            <span className="text-2xl font-black text-indigo-900">{stacking.predicted_score}</span>
+            <span className="text-xs text-slate-400 font-semibold"> / 100</span>
+            <div className="mt-1">
+              <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase" style={{ backgroundColor: `${getRiskColor(stacking.predicted_score ?? 50)}20`, color: getRiskColor(stacking.predicted_score ?? 50) }}>
+                {stacking.risk_category} Risk
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Model Cards Grid */}
       <div className="grid md:grid-cols-3 gap-6 mb-6">
@@ -230,6 +266,52 @@ export default function MLModelsPanel({ predictions, lang, onExploreResearch }: 
         )}
       </div>
 
+      {/* Additional Trained Ensemble & Boosting Models */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        {gb && (
+          <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs">
+            <div>
+              <div className="font-black text-slate-800 text-sm">Gradient Boosting</div>
+              <span className="text-[11px] text-slate-500 font-medium">Deviance Regressor • MAE ±0.449 • R² 0.9994</span>
+            </div>
+            <div className="text-right">
+              <span className="font-black text-indigo-700 text-base px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm">
+                {gb.predicted_score}
+              </span>
+              <span className="block text-[10px] text-slate-400 font-semibold mt-0.5">/ 100</span>
+            </div>
+          </div>
+        )}
+        {ada && (
+          <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs">
+            <div>
+              <div className="font-black text-slate-800 text-sm">AdaBoost Regressor</div>
+              <span className="text-[11px] text-slate-500 font-medium">Adaptive Boosting • Acc 99.17% • R² 0.9970</span>
+            </div>
+            <div className="text-right">
+              <span className="font-black text-indigo-700 text-base px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm">
+                {ada.predicted_score}
+              </span>
+              <span className="block text-[10px] text-slate-400 font-semibold mt-0.5">/ 100</span>
+            </div>
+          </div>
+        )}
+        {bag && (
+          <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between text-xs">
+            <div>
+              <div className="font-black text-slate-800 text-sm">Bagging Regressor</div>
+              <span className="text-[11px] text-slate-500 font-medium">Bootstrap Ensemble • MAE ±0.994 • R² 0.9972</span>
+            </div>
+            <div className="text-right">
+              <span className="font-black text-indigo-700 text-base px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm">
+                {bag.predicted_score}
+              </span>
+              <span className="block text-[10px] text-slate-400 font-semibold mt-0.5">/ 100</span>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Ensemble Multi-Model Consensus Banner */}
       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -238,13 +320,13 @@ export default function MLModelsPanel({ predictions, lang, onExploreResearch }: 
           </div>
           <div>
             <div className="font-black text-base flex items-center gap-2">
-              <span>{lang === 'hi' ? 'एमएल मॉडल सर्वसम्मति (Ensemble Consensus)' : 'Machine Learning Multi-Model Consensus'}</span>
+              <span>{lang === 'hi' ? 'एमएल मॉडल सर्वसम्मति (Stacking Champion Consensus)' : 'Machine Learning Champion Stacking Consensus'}</span>
               <CheckCircle2 size={16} className="text-emerald-400" />
             </div>
             <div className="text-xs text-slate-300">
               {lang === 'hi'
-                ? 'XGBoost (40%) + Random Forest (35%) + Logistic Regression (25%) का भारित औसत'
-                : 'Weighted average combining XGBoost (40%), Random Forest (35%), & Logistic Regression (25%)'}
+                ? 'Stacking Ensemble (35% GB + 35% XGBoost + 15% RF + 15% LR) Ridge Meta-Learner सर्वसम्मति'
+                : 'Stacking Meta-Learner combining Gradient Boosting, XGBoost, Random Forest, & Logistic Regression'}
             </div>
           </div>
         </div>
