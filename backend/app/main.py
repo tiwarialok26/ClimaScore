@@ -88,6 +88,15 @@ async def demo_locations():
     return {"locations": locations, "count": len(locations)}
 
 
+@app.get("/locations/reverse")
+async def reverse_geocode_location(lat: float, lon: float):
+    """Reverse geocode coordinates anywhere in the world to get human-readable locality."""
+    result = await geocoder.reverse_geocode(lat, lon)
+    if result:
+        return {"result": result, "status": "success"}
+    return {"result": {"name": f"Location ({lat:.3f}, {lon:.3f})", "latitude": lat, "longitude": lon}, "status": "fallback"}
+
+
 # --- Climate Analysis ---
 @app.post("/climate/analyze", response_model=ClimateAnalysisResponse)
 async def analyze_climate(request: AnalyzeRequest):

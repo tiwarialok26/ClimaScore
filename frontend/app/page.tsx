@@ -22,6 +22,7 @@ import type { ClimateAnalysis, LocationResult } from '@/lib/types';
 import MLModelsPanel from '@/components/MLModelsPanel';
 import ResearchAnalyticsDashboard from '@/components/ResearchAnalyticsDashboard';
 import { computeClientMLPredictions } from '@/lib/mlModels';
+import { getAutocompleteSuggestions, type LocationSuggestion } from '@/lib/locationDirectory';
 
 // Dynamic import for Leaflet Map
 const MapComponent = dynamic(() => import('@/components/MapComponent'), {
@@ -115,6 +116,45 @@ function extractBestLocalityName(postOffices: any[]): string {
   return (match.Name || '').replace(/\s*\([^)]*\)/g, '').trim();
 }
 
+// Instant High-Precision Known Coordinates Dictionary for Worldwide Metros & Indian Hubs
+const KNOWN_GLOBAL_COORDS: Record<string, { lat: number; lon: number; fullName: string; area: string; city: string; pin?: string }> = {
+  "mumbai": { lat: 19.0760, lon: 72.8777, fullName: "Mumbai, Maharashtra, India", area: "Mumbai Central", city: "Mumbai", pin: "400001" },
+  "delhi": { lat: 28.6139, lon: 77.2090, fullName: "New Delhi, Delhi, India", area: "Connaught Place", city: "New Delhi", pin: "110001" },
+  "new delhi": { lat: 28.6139, lon: 77.2090, fullName: "New Delhi, Delhi, India", area: "Connaught Place", city: "New Delhi", pin: "110001" },
+  "bengaluru": { lat: 12.9716, lon: 77.5946, fullName: "Bengaluru, Karnataka, India", area: "MG Road", city: "Bengaluru", pin: "560001" },
+  "bangalore": { lat: 12.9716, lon: 77.5946, fullName: "Bengaluru, Karnataka, India", area: "MG Road", city: "Bengaluru", pin: "560001" },
+  "jaipur": { lat: 26.9124, lon: 75.7873, fullName: "Jaipur, Rajasthan, India", area: "C-Scheme", city: "Jaipur", pin: "302001" },
+  "kolkata": { lat: 22.5726, lon: 88.3639, fullName: "Kolkata, West Bengal, India", area: "Park Street", city: "Kolkata", pin: "700001" },
+  "chennai": { lat: 13.0827, lon: 80.2707, fullName: "Chennai, Tamil Nadu, India", area: "Mylapore", city: "Chennai", pin: "600001" },
+  "hyderabad": { lat: 17.3850, lon: 78.4867, fullName: "Hyderabad, Telangana, India", area: "Banjara Hills", city: "Hyderabad", pin: "500001" },
+  "pune": { lat: 18.5204, lon: 73.8567, fullName: "Pune, Maharashtra, India", area: "Shivaji Nagar", city: "Pune", pin: "411001" },
+  "ahmedabad": { lat: 23.0225, lon: 72.5714, fullName: "Ahmedabad, Gujarat, India", area: "Navrangpura", city: "Ahmedabad", pin: "380001" },
+  "lucknow": { lat: 26.8467, lon: 80.9462, fullName: "Lucknow, Uttar Pradesh, India", area: "Hazratganj", city: "Lucknow", pin: "226001" },
+  "kanpur": { lat: 26.4499, lon: 80.3319, fullName: "Kanpur, Uttar Pradesh, India", area: "Civil Lines", city: "Kanpur", pin: "208001" },
+  "patna": { lat: 25.5941, lon: 85.1376, fullName: "Patna, Bihar, India", area: "Bailey Road", city: "Patna", pin: "800001" },
+  "bhopal": { lat: 23.2599, lon: 77.4126, fullName: "Bhopal, Madhya Pradesh, India", area: "Arera Colony", city: "Bhopal", pin: "462001" },
+  "indore": { lat: 22.7196, lon: 75.8577, fullName: "Indore, Madhya Pradesh, India", area: "Vijay Nagar", city: "Indore", pin: "452001" },
+  "chandigarh": { lat: 30.7333, lon: 76.7794, fullName: "Chandigarh, India", area: "Sector 17", city: "Chandigarh", pin: "160017" },
+  "varanasi": { lat: 25.3176, lon: 82.9739, fullName: "Varanasi, Uttar Pradesh, India", area: "Ghats", city: "Varanasi", pin: "221001" },
+  "agra": { lat: 27.1767, lon: 78.0081, fullName: "Agra, Uttar Pradesh, India", area: "Tajganj", city: "Agra", pin: "282001" },
+  "surat": { lat: 21.1702, lon: 72.8311, fullName: "Surat, Gujarat, India", area: "Adajan", city: "Surat", pin: "395001" },
+  "kochi": { lat: 9.9312, lon: 76.2673, fullName: "Kochi, Kerala, India", area: "Marine Drive", city: "Kochi", pin: "682001" },
+  "new york": { lat: 40.7128, lon: -74.0060, fullName: "New York City, NY, United States", area: "Manhattan", city: "New York", pin: "10001" },
+  "london": { lat: 51.5074, lon: -0.1278, fullName: "London, England, United Kingdom", area: "Westminster", city: "London", pin: "SW1A 1AA" },
+  "paris": { lat: 48.8566, lon: 2.3522, fullName: "Paris, Île-de-France, France", area: "Central Paris", city: "Paris", pin: "75001" },
+  "tokyo": { lat: 35.6762, lon: 139.6503, fullName: "Tokyo, Japan", area: "Shinjuku", city: "Tokyo", pin: "160-0022" },
+  "dubai": { lat: 25.2048, lon: 55.2708, fullName: "Dubai, United Arab Emirates", area: "Downtown Dubai", city: "Dubai", pin: "DXB" },
+  "singapore": { lat: 1.3521, lon: 103.8198, fullName: "Singapore • Marina Bay", area: "Downtown Core", city: "Singapore", pin: "018956" },
+  "sydney": { lat: -33.8688, lon: 151.2093, fullName: "Sydney, New South Wales, Australia", area: "Sydney CBD", city: "Sydney", pin: "2000" },
+  "melbourne": { lat: -37.8136, lon: 144.9631, fullName: "Melbourne, Victoria, Australia", area: "Melbourne CBD", city: "Melbourne", pin: "3000" },
+  "toronto": { lat: 43.6532, lon: -79.3832, fullName: "Toronto, Ontario, Canada", area: "Downtown Toronto", city: "Toronto", pin: "M5H 2N2" },
+  "berlin": { lat: 52.5200, lon: 13.4050, fullName: "Berlin, Germany", area: "Mitte", city: "Berlin", pin: "10115" },
+  "los angeles": { lat: 34.0522, lon: -118.2437, fullName: "Los Angeles, California, United States", area: "Downtown LA", city: "Los Angeles", pin: "90012" },
+  "san francisco": { lat: 37.7749, lon: -122.4194, fullName: "San Francisco, California, United States", area: "Financial District", city: "San Francisco", pin: "94104" },
+  "chicago": { lat: 41.8781, lon: -87.6298, fullName: "Chicago, Illinois, United States", area: "The Loop", city: "Chicago", pin: "60601" },
+  "doha": { lat: 25.2854, lon: 51.5310, fullName: "Doha, Qatar", area: "West Bay", city: "Doha", pin: "00000" },
+};
+
 // Master Universal Location Resolver for ANY PIN or area worldwide
 export async function resolveLocationData(query: string): Promise<{ fullName: string; areaName: string; cityName: string; lat: number; lon: number; pinCode?: string }> {
   const q = query.trim();
@@ -129,6 +169,20 @@ export async function resolveLocationData(query: string): Promise<{ fullName: st
       lat: d.lat,
       lon: d.lon,
       pinCode: q
+    };
+  }
+
+  // 1.1 Direct match in Instant Known Global & Indian Cities Dictionary
+  const qLower = q.toLowerCase();
+  if (KNOWN_GLOBAL_COORDS[qLower]) {
+    const kg = KNOWN_GLOBAL_COORDS[qLower];
+    return {
+      fullName: kg.fullName,
+      areaName: kg.area,
+      cityName: kg.city,
+      lat: kg.lat,
+      lon: kg.lon,
+      pinCode: kg.pin || q
     };
   }
 
@@ -440,6 +494,23 @@ export default function Home() {
   const [resolvingStatus, setResolvingStatus] = useState<string | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
 
+  // Live Location Autocomplete Suggestions State (Drop-down on 1st letter typed)
+  const [suggestions, setSuggestions] = useState<LocationSuggestion[]>([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedSuggestionIdx, setSelectedSuggestionIdx] = useState(-1);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+        setShowDropdown(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   // Authentication State
   const [authSession, setAuthSession] = useState<AuthSession | null>(null);
   const [isAuthChecked, setIsAuthChecked] = useState(false);
@@ -540,13 +611,77 @@ export default function Home() {
     }
   };
 
-  // Open Permission Modal when user clicks "Detect My Current Location"
+  // Direct 1-Click Live Device Location Detection anywhere in the world
   const handleDetectGPS = useCallback(() => {
+    if (!navigator.geolocation) {
+      setLocationError(lang === 'hi' ? 'आपके डिवाइस में जीपीएस लोकेशन सपोर्ट नहीं है।' : 'Geolocation is not supported by your device.');
+      return;
+    }
+
     setLocationError(null);
-    setDetectedGeo(null);
-    setGeoDetecting(false);
-    setShowLocationModal(true);
-  }, []);
+    setResolvingStatus(lang === 'hi' ? 'लाइव डिवाइस जीपीएस लोकेशन प्राप्त की जा रही है...' : 'Accessing your live device GPS location...');
+    setAnalyzing(true);
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const accuracy = Math.round(pos.coords.accuracy || 25);
+
+        let formattedArea = '';
+        let detectedPin = '';
+
+        try {
+          const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1&zoom=18`, {
+            headers: { 'Accept': 'application/json' }
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const addr = data.address || {};
+            const area = addr.suburb || addr.neighbourhood || addr.quarter || addr.residential || addr.road || addr.village;
+            const city = (addr.city || addr.town || addr.municipality || addr.county || addr.state || 'Local Area').replace(/\s*(Nagar|Dehat|City)$/i, '').trim();
+            const country = addr.country || '';
+            formattedArea = area ? `${area}, ${city}` : `${city}, ${country}`;
+            detectedPin = addr.postcode || '';
+          }
+        } catch {
+          const nearest = findNearestAreaForCoordinates(lat, lon);
+          if (nearest) {
+            formattedArea = `${nearest.area}, ${nearest.city}`;
+            detectedPin = nearest.pin || '';
+          } else {
+            formattedArea = `Device Location (${lat.toFixed(4)}°, ${lon.toFixed(4)}°)`;
+          }
+        }
+
+        if (!formattedArea) {
+          formattedArea = `Device Location (${lat.toFixed(4)}°, ${lon.toFixed(4)}°)`;
+        }
+
+        const res = getClimateAnalysisForPinOrCoords(detectedPin, lat, lon, formattedArea);
+        setAnalysis(res);
+        setSelectedLocation(res.location);
+        setMapCenter([lat, lon]);
+        setMapZoom(14);
+        setSearchQuery(formattedArea);
+        setResolvingStatus(null);
+        setAnalyzing(false);
+        setPage('dashboard');
+      },
+      (error) => {
+        setResolvingStatus(null);
+        setAnalyzing(false);
+        if (error.code === error.PERMISSION_DENIED) {
+          setLocationError(lang === 'hi' ? 'ब्राउज़र में लोकेशन एक्सेस की अनुमति अस्वीकार कर दी गई। कृपया अनुमति दें या नीचे अपना इलाका चुनें।' : 'Location permission was denied by your browser. Please allow access or select your locality below.');
+          setShowLocationModal(true);
+        } else {
+          setLocationError(lang === 'hi' ? 'लोकेशन प्राप्त करने में असमर्थ। कृपया नीचे अपना सही इलाका चुनें।' : 'Unable to retrieve location. Please choose your locality below.');
+          setShowLocationModal(true);
+        }
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+    );
+  }, [lang]);
 
   // Trigger browser GPS request with true proximity resolution (never forcing Nawabganj!)
   const triggerBrowserGPS = useCallback(() => {
@@ -866,7 +1001,7 @@ export default function Home() {
               {/* Universal Search & Location Box */}
               <div className="bg-white border-2 border-slate-200 rounded-2xl p-6 mb-8 shadow-sm">
                 <div className="flex flex-col sm:flex-row gap-4 mb-3">
-                  <div className="flex-1 relative">
+                  <div ref={searchContainerRef} className="flex-1 relative">
                     <input
                       ref={inputRef}
                       type="text"
@@ -874,26 +1009,104 @@ export default function Home() {
                       onChange={(e) => {
                         const val = e.target.value;
                         setSearchQuery(val);
+                        setSelectedSuggestionIdx(-1);
+                        if (val.trim().length >= 1) {
+                          getAutocompleteSuggestions(val.trim(), 6).then((res) => {
+                            setSuggestions(res);
+                            setShowDropdown(res.length > 0);
+                          });
+                        } else {
+                          setSuggestions([]);
+                          setShowDropdown(false);
+                        }
                         if (/^\d{6}$/.test(val.trim())) {
                           handleUniversalSearch(val.trim());
                         }
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          handleUniversalSearch(searchQuery);
+                      onFocus={() => {
+                        if (searchQuery.trim().length >= 1) {
+                          getAutocompleteSuggestions(searchQuery.trim(), 6).then((res) => {
+                            setSuggestions(res);
+                            setShowDropdown(res.length > 0);
+                          });
                         }
                       }}
-                      placeholder={lang === 'hi' ? 'पिन कोड, इलाका या शहर डालें (उदा. 208013 Shyam Nagar, 208011 Kidwai Nagar, Bandra, 10001)' : 'Enter PIN, area or city (e.g. 208013 Shyam Nagar, 208011 Kidwai Nagar, Bandra, 10001)'}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setSelectedSuggestionIdx((prev) => (prev < suggestions.length - 1 ? prev + 1 : 0));
+                        } else if (e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          setSelectedSuggestionIdx((prev) => (prev > 0 ? prev - 1 : suggestions.length - 1));
+                        } else if (e.key === 'Enter') {
+                          if (showDropdown && selectedSuggestionIdx >= 0 && suggestions[selectedSuggestionIdx]) {
+                            const item = suggestions[selectedSuggestionIdx];
+                            setSearchQuery(item.title);
+                            setShowDropdown(false);
+                            handleUniversalSearch(item.query);
+                          } else {
+                            setShowDropdown(false);
+                            handleUniversalSearch(searchQuery);
+                          }
+                        } else if (e.key === 'Escape') {
+                          setShowDropdown(false);
+                        }
+                      }}
+                      placeholder={lang === 'hi' ? 'पिन कोड, इलाका या दुनिया का कोई भी शहर खोजें (उदा. Kidwai Nagar, Mumbai, Delhi, London, Tokyo, 10001)' : 'Search any PIN, locality, or city worldwide (e.g. Kidwai Nagar, Mumbai, Delhi, London, Tokyo, 10001)'}
                       className="w-full px-5 py-4 rounded-xl border-2 border-slate-300 text-lg font-bold text-slate-900 focus:outline-none focus:border-slate-950 placeholder:font-normal placeholder:text-slate-400"
                       aria-label="Location search input"
                       autoFocus
                     />
+
+                    {/* Instant Autocomplete Suggestions Dropdown (Appears on 1st letter typed) */}
+                    {showDropdown && suggestions.length > 0 && (
+                      <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border-2 border-slate-200/90 shadow-2xl overflow-hidden z-50 divide-y divide-slate-100">
+                        <div className="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] font-black text-slate-400 uppercase tracking-wider">
+                          <span>{lang === 'hi' ? `सुझाए गए स्थान (${suggestions.length})` : `Matching Locations (${suggestions.length})`}</span>
+                          <span className="text-[10px] text-slate-400 font-medium">Use ↑↓ & Enter</span>
+                        </div>
+                        <div className="max-h-72 overflow-y-auto">
+                          {suggestions.map((s, idx) => {
+                            const isSelected = idx === selectedSuggestionIdx;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  setSearchQuery(s.title);
+                                  setShowDropdown(false);
+                                  handleUniversalSearch(s.query);
+                                }}
+                                onMouseEnter={() => setSelectedSuggestionIdx(idx)}
+                                className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors ${
+                                  isSelected ? 'bg-indigo-50 text-indigo-950' : 'hover:bg-slate-50 text-slate-800'
+                                }`}
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                                    <MapPin size={16} />
+                                  </div>
+                                  <div className="truncate">
+                                    <div className="font-bold text-sm truncate">{s.title}</div>
+                                    <div className="text-xs text-slate-500 truncate">{s.subtitle}</div>
+                                  </div>
+                                </div>
+                                <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 uppercase tracking-wider shrink-0 border border-slate-200">
+                                  {s.country}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <button
                     onClick={() => handleUniversalSearch(searchQuery)}
                     disabled={!searchQuery.trim() || analyzing}
-                    className="btn-primary px-8 py-4 text-base font-bold shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn-primary px-8 py-4 text-base font-bold shadow-md disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <Search size={20} />
                     <span>{t('search', lang)}</span>
@@ -902,24 +1115,26 @@ export default function Home() {
                   <button
                     onClick={handleDetectGPS}
                     disabled={analyzing}
-                    className="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-4 rounded-xl font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all hover:scale-105 disabled:opacity-50"
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-4 rounded-xl font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all hover:scale-105 disabled:opacity-50 whitespace-nowrap"
                   >
                     <LocateFixed size={20} />
                     <span>{lang === 'hi' ? 'मेरी लोकेशन खोजें' : 'Use Current Location'}</span>
                   </button>
                 </div>
 
-                {/* Quick Examples */}
+                {/* Diverse Regional & Global Examples */}
                 <div className="flex flex-wrap items-center gap-2 pt-2">
                   <span className="text-xs font-bold text-slate-400 uppercase">Try:</span>
                   {[
                     { label: 'Kidwai Nagar, Kanpur (208011)', q: '208011' },
-                    { label: 'Shyam Nagar, Kanpur (208013)', q: '208013' },
-                    { label: 'Kakadeo, Kanpur (208005)', q: '208005' },
-                    { label: 'Civil Lines, Kanpur (208001)', q: '208001' },
-                    { label: 'Kalyanpur, Kanpur (208016)', q: '208016' },
-                    { label: 'Govind Nagar, Kanpur (208006)', q: '208006' },
-                    { label: 'Barra, Kanpur (208027)', q: '208027' },
+                    { label: 'Bandra West, Mumbai (400050)', q: '400050' },
+                    { label: 'Connaught Place, Delhi (110001)', q: '110001' },
+                    { label: 'Indiranagar, Bengaluru (560038)', q: '560038' },
+                    { label: 'C-Scheme, Jaipur (302001)', q: '302001' },
+                    { label: 'Manhattan, New York (10001)', q: '10001' },
+                    { label: 'Downtown, Dubai (DXB)', q: 'DXB' },
+                    { label: 'Westminster, London (SW1A 1AA)', q: 'SW1A 1AA' },
+                    { label: 'Tokyo, Japan', q: 'Tokyo' },
                   ].map((item, idx) => (
                     <button
                       key={idx}
