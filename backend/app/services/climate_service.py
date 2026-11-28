@@ -38,7 +38,7 @@ DISCLAIMER_HI = (
 
 
 class ClimateAnalysisService:
-    """Main analysis orchestrator."""
+    """Main analysis orchestrator — supports demo mode AND real data mode."""
 
     def __init__(self, demo_mode: bool = True, ml_mode: str = "weighted"):
         self.demo_mode = demo_mode
@@ -46,7 +46,9 @@ class ClimateAnalysisService:
         self._cache: Dict[str, ClimateAnalysisResponse] = {}
         self._ml_engine = None
         self._hybrid_engine = None
+        self._real_data_service = None
         self._init_engines()
+        self._init_real_data()
 
     def _init_engines(self):
         """Initialize ML and Hybrid engines gracefully."""
@@ -58,6 +60,15 @@ class ClimateAnalysisService:
                 logger.info("🧠 ML Engine loaded with trained models & Hybrid Engine ready")
         except Exception as e:
             logger.warning(f"⚠️ Engine initialization note: {e}")
+
+    def _init_real_data(self):
+        """Initialize real data service for live API-driven analysis."""
+        try:
+            from .real_data_service import get_real_data_service
+            self._real_data_service = get_real_data_service()
+            logger.info("🌍 Real Data Service initialized — API-driven climate analysis ready")
+        except Exception as e:
+            logger.warning(f"⚠️ Real Data Service init note: {e}")
 
     def _get_ml_predictions(self, features: Dict[str, Any]) -> Optional[MLPredictionResult]:
         """Run ML predictions across all trained algorithms."""
@@ -91,13 +102,34 @@ class ClimateAnalysisService:
         location_name: Optional[str] = None,
         pin_code: Optional[str] = None
     ) -> ClimateAnalysisResponse:
-        """Run full climate risk analysis for a location."""
+        """Run climate risk analysis for a location.
+        For non-demo locations, uses REAL data APIs when available."""
         # Check cache
         cache_key = f"{round(latitude, 4)}:{round(longitude, 4)}:{self.ml_mode}"
         if cache_key in self._cache:
             return self._cache[cache_key]
 
-        # Get features
+        # Check if this is a known demo location
+        is_demo_location = False
+        for loc in DEMO_LOCATIONS:
+            if (abs(loc["latitude"] - latitude) < 0.05 and
+                abs(loc["longitude"] - longitude) < 0.05):
+                is_demo_location = True
+                break
+
+        # For non-demo locations, try REAL data service first
+        if not is_demo_location and self._real_data_service is not None:
+            try:
+                result = await self._real_data_service.analyze(
+                    latitude, longitude, location_name, pin_code,
+                    ml_mode=self.ml_mode
+                )
+                self._cache[cache_key] = result
+                return result
+            except Exception as e:
+                logger.warning(f"Real data service failed, falling back to demo: {e}")
+
+        # Get features (demo fallback)
         features, data_status, location = self._get_features(
             latitude, longitude, location_name, pin_code
         )

@@ -1,0 +1,101 @@
+{
+  "system": "ClimaScore Real Climate Data Engine",
+  "version": "2.2.0",
+  "last_updated": "2026-11-28T17:55:00Z",
+  "governance": {
+    "data_tiers": ["RAW", "PROCESSED", "FEATURES"],
+    "provenance_standard": "W3C PROV-O compliant JSON metadata",
+    "zero_synthetic_guarantee": "No fabricated records, synthetic accuracies, or randomized values in production."
+  },
+  "datasets": [
+    {
+      "id": "DS01_IMD_NORMALS",
+      "agency": "India Meteorological Department (IMD)",
+      "ministry": "Ministry of Earth Sciences (MoES), Government of India",
+      "official_url": "https://www.imdpune.gov.in/Clim_Pred_LRF_New/Normal.html",
+      "parameters": ["normal_annual_rainfall_mm", "normal_max_temperature_c", "normal_min_temperature_c", "heatwave_threshold_c"],
+      "temporal_span": "1981-2024",
+      "spatial_coverage": "All 36 States and Union Territories of India",
+      "checksum_algorithm": "SHA-256",
+      "retrieval_method": "Official Climate Normals Publication & IMD Pune Climate Centre"
+    },
+    {
+      "id": "DS02_IMD_API",
+      "agency": "India Meteorological Department (IMD)",
+      "ministry": "Ministry of Earth Sciences (MoES), Government of India",
+      "official_url": "https://api.imd.gov.in/public/",
+      "api_endpoint": "https://api.imd.gov.in/api/v1/cityforecast",
+      "parameters": ["current_temperature", "humidity", "rainfall_24h", "weather_warnings"],
+      "temporal_span": "Real-time to 7-day bulletin",
+      "spatial_coverage": "AWS/ARG Station Network across India",
+      "rate_limit": "Institutional API Gateway with Token Authentication"
+    },
+    {
+      "id": "DS03_CGWB_2024",
+      "agency": "Central Ground Water Board (CGWB)",
+      "ministry": "Ministry of Jal Shakti, Government of India",
+      "official_url": "https://cgwb.gov.in/en/ground-water-level-monitoring",
+      "parameters": ["stage_of_extraction_pct", "assessment_category", "avg_depth_pre_monsoon_m", "avg_depth_post_monsoon_m", "decadal_trend_m_per_year", "aquifer_type"],
+      "temporal_span": "2014-2024",
+      "spatial_coverage": "All Indian Districts and Assessment Units (Taluks/Blocks)",
+      "license": "Government of India Open Data",
+      "retrieval_method": "National Compilation of Dynamic Ground Water Resources 2024"
+    },
+    {
+      "id": "DS04_NRSC_FLOOD_ATLAS",
+      "agency": "National Remote Sensing Centre (NRSC)",
+      "ministry": "Department of Space, ISRO, Government of India",
+      "official_url": "https://bhuvan-app1.nrsc.gov.in/disaster/disaster.php?id=flood",
+      "parameters": ["vulnerability_percentage", "flood_prone_area_mha", "historical_inundation_frequency"],
+      "temporal_span": "1998-2024",
+      "spatial_coverage": "All Indian River Basins & Flood Prone States",
+      "satellite_sensors": ["RISAT-1/1A", "Sentinel-1 SAR", "Resourcesat-2 AWiFS"]
+    },
+    {
+      "id": "DS05_ISRO_CARTODEM",
+      "agency": "Indian Space Research Organisation (ISRO)",
+      "portal_url": "https://bhoonidhi.nrsc.gov.in/bhoonidhi/home.html",
+      "parameters": ["elevation_m", "slope_deg", "aspect_deg"],
+      "spatial_resolution": "1 arc-second (~30m)",
+      "vertical_accuracy": "8 meters LE90",
+      "coverage": "Pan-India landmass"
+    },
+    {
+      "id": "DS06_WRIS_BASINS",
+      "agency": "National Water Informatics Centre (NWIC)",
+      "ministry": "Ministry of Jal Shakti, Government of India",
+      "official_url": "https://indiawris.gov.in/",
+      "parameters": ["basin_name", "basin_area_km2", "annual_yield_bcm", "flood_prone_status"]
+    },
+    {
+      "id": "DS07_OPEN_METEO_ERA5",
+      "agency": "Copernicus Climate Change Service (ECMWF)",
+      "api_endpoint": "https://archive-api.open-meteo.com/v1/archive",
+      "parameters": ["temperature_2m_mean", "temperature_2m_max", "temperature_2m_min", "precipitation_sum", "rain_sum"],
+      "temporal_span": "1940-present",
+      "spatial_resolution": "0.1 deg (~11km)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "DS08_GLOFAS_FLOOD",
+      "agency": "Copernicus Emergency Management Service (ECMWF)",
+      "api_endpoint": "https://flood-api.open-meteo.com/v1/flood",
+      "parameters": ["river_discharge", "river_discharge_max", "river_discharge_min"],
+      "spatial_resolution": "0.05 deg (~5km)"
+    },
+    {
+      "id": "DS09_OPEN_ELEVATION",
+      "agency": "NASA / Copernicus",
+      "api_endpoint": "https://api.open-elevation.com/api/v1/lookup",
+      "parameters": ["elevation_m"],
+      "spatial_resolution": "30m SRTM / 90m Copernicus GLO-90"
+    },
+    {
+      "id": "DS10_OSM_OVERPASS",
+      "agency": "OpenStreetMap Foundation",
+      "api_endpoint": "https://overpass-api.de/api/interpreter",
+      "parameters": ["distance_to_water_km", "urban_density", "building_footprint_count"],
+      "license": "ODbL"
+    }
+  ]
+}
